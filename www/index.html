@@ -8,7 +8,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Epivale">
-<link rel="manifest" href="manifest.webmanifest">
+<script>if(!/iPhone|iPad|iPod/.test(navigator.userAgent))document.write('<link rel="manifest" href="manifest.webmanifest">')</script>
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
 <link rel="icon" href="icones/icone-192.png">
 <link rel="apple-touch-icon" href="icones/icone-180.png">
 <style>@font-face{font-family:"Lilita One";src:url(lilita-one.woff2) format("woff2");font-display:swap}</style>
@@ -59,7 +61,8 @@ body.large #hud{inset:8px 14px auto}.large #cash{font-size:24px;padding:2px 14px
 #goal{bottom:calc(26px + var(--b))}.dom #goal{bottom:calc(92px + var(--b))}.large #goal,.large.dom #goal{bottom:calc(12px + var(--b))}.large.dom #goal{left:calc(14px + var(--g))}
 #outils{bottom:calc(22px + var(--b))}.large #outils{right:calc(16px + var(--d));bottom:calc(14px + var(--b))}
 #shop{padding-bottom:calc(18px + var(--b))}.large #shop{padding-bottom:calc(8px + var(--b));left:var(--g);right:var(--d)}
-#pan,#zp,.fen,.large #zp,.large .fen{padding:calc(8px + var(--h)) calc(12px + var(--d)) calc(8px + var(--b)) calc(12px + var(--g))}#plein[hidden],#inst[hidden]{display:none}#inst{background:#ffe9a8;border-radius:14px;padding:8px 12px;font-size:15px;line-height:1.3}
+.large #gL{grid-template-columns:repeat(3,1fr)}.large #gL li{grid-template-columns:1fr;justify-items:center;text-align:center;align-content:start}#pan,#zp,.fen,.large #zp,.large .fen{padding:calc(8px + var(--h)) calc(12px + var(--d)) calc(8px + var(--b)) calc(12px + var(--g))}#plein[hidden],#inst[hidden]{display:none}#inst{background:#ffe9a8;border-radius:14px;padding:8px 12px;font-size:15px;line-height:1.3}
+#gL{list-style:none;margin:0;padding:0;display:grid;gap:8px;text-align:left}#gL li{display:grid;grid-template-columns:38px 1fr;gap:10px;align-items:center;background:#fffdf4;border-radius:14px;padding:8px 12px;font-size:16px;line-height:1.25}#gL b{font-weight:400;color:#0a7a70}#gL img{border-radius:8px}#pan #plein{background:#ffd76a}
 #pan h1 img{display:block;width:min(270px,76%);height:auto;margin:-4px auto -2px}
 .large #pan section{width:min(700px,100%);grid-template-columns:1.05fr 1fr}.large #pan section>*{grid-column:2}.large #pan h1{grid-column:1;grid-row:1/span 4;align-self:center}.large #pan h1 img{width:min(300px,100%)}.large #pan #pal{grid-column:1;grid-row:5/span 5}.large #pan #panT{font-size:16px}
 
@@ -69,13 +72,14 @@ body.large #hud{inset:8px 14px auto}.large #cash{font-size:24px;padding:2px 14px
 <div id="side"><div class="bt"><button id="cadB" aria-label="Cadeau du jour" hidden><img id="cadI" alt=""></button><button id="zoneB" aria-label="Zones"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20zM9 4v13.5M15 6.5V20"/></svg></button><button id="menuB" aria-label="Menu"><span></span></button></div><div id="bag"></div></div></div>
 <div id="goal">Chargement de la ferme…</div>
 <div id="joy"><i></i></div>
-<div id="pan" role="dialog"><section><h1><img src="logo.webp" alt="Epivale" width="760" height="555"></h1><p id="panT"></p><div id="inst" hidden></div><button id="go">Jouer</button><div id="pal"></div><button id="sauv">Sauvegardes</button><button id="plein" hidden>Plein écran</button><button id="sens"></button><button id="mus">Musique : activée</button><button id="son">Son : activé</button><button id="raz">Recommencer à zéro</button></section></div>
+<div id="pan" role="dialog"><section><h1><img src="logo.webp" alt="Epivale" width="760" height="555"></h1><p id="panT"></p><div id="inst" hidden></div><button id="go">Jouer</button><button id="plein" hidden>Plein écran</button><div id="pal"></div><button id="sauv">Sauvegardes</button><button id="sens"></button><button id="mus">Musique : activée</button><button id="son">Son : activé</button><button id="raz">Recommencer à zéro</button></section></div>
 <div id="dit"></div>
 <div id="outils"></div>
 <div id="hp" class="fen" role="dialog"><section><h1>Village</h1><p id="hT"></p><div id="hL"></div><button id="hX" class="x">Fermer</button></section></div>
 <div id="sp" class="fen" role="dialog"><section><h1>Sauvegardes</h1><p id="sT"></p><button id="sEnv" class="x">Enregistrer une copie dans mes fichiers</button><button id="sFic">Reprendre depuis un fichier</button><input id="sF" type="file" accept=".txt,text/plain" hidden><button id="sCop">Copier mon code de secours</button><p>Ce code contient toute ta partie. Garde-le dans tes notes : il marche sur n’importe quel téléphone.</p><textarea id="sC" rows="3" placeholder="Colle ici un code pour reprendre une partie" aria-label="Code de sauvegarde"></textarea><button id="sCol">Coller et vérifier mon code</button><button id="sRep">Reprendre avec ce code</button><p id="sM" role="status"></p><div id="sL"></div><button id="sX">Retour</button></section></div>
 <div id="shop"></div>
 <div id="zp" role="dialog"><section><h1>Tes zones</h1><p id="zT"></p><div id="zL"></div><button id="zX">Fermer</button></section></div>
+<div id="gp" class="fen" role="dialog"><section><h1>Plein écran</h1><p>Sur iPhone, seules les applications ont droit au plein écran. On installe donc Epivale, une seule fois :</p><ol id="gL"><li><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#0a7aff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.500 9.500H6.500V21h11V9.500h-2M12 15V3M8.500 6.300 12 2.800l3.500 3.500"/></svg><span>Touche <b>Partager</b> dans la barre du navigateur</span></li><li><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#3b2210" stroke-width="1.800" stroke-linecap="round" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/></svg><span>Choisis <b>Sur l’écran d’accueil</b>, puis <b>Ajouter</b></span></li><li><img src="icones/icone-180.png" alt="" width="34" height="34"><span>Ouvre <b>Epivale</b> depuis sa nouvelle icône</span></li></ol><p id="gT"></p><button id="gE">Garder aussi une copie dans mes fichiers</button><button id="gX" class="x">Compris</button></section></div>
 <div id="iris"></div>
 
 <script src="three.min.js"></script>
@@ -1337,7 +1341,7 @@ function dessin(dt){for(const k in I)I[k].count=0;uT.value=t0;ciel();ambiant(dt)
 let cmH='';const UI=Object.fromEntries(['coeur','bois','pierre','porteur','sac','hacheI','d_chemin','piocheI','piocheI1','piocheI2','piocheI3','piocheI4','d_lantcu','d_etal','d_drapeau',...MIN,...ZN.flatMap(q=>q.it)].map(k=>[k,url(k)])),U=Object.fromEntries(ZN.flatMap(q=>q.it).map(k=>[k,url(k)])),ZI=ZN.map((_,z)=>url('statue'+z));
 
 barre();
-const VERSION='17';let der=0,svT=0,lent=0;
+const VERSION='18';let der=0,svT=0,lent=0;
 function boucle(ms){requestAnimationFrame(boucle);taSur();const b=(ms-der)/1e3,dt=min(.05,b);der=ms;if(document.hidden||!(dt>0))return;t0+=dt;if(!pause&&!voy){etape(dt);if((svT+=dt)>4){svT=0;save()}}
  if(b<.2){lent+=((b>.027?1:0)-lent)*.02;if(lent>.7&&dpr>1){dpr=max(1,dpr-.5);lent=0;taille()}}
  dessin(dt)}
@@ -1355,10 +1359,17 @@ const APPLI=matchMedia('(display-mode:standalone),(display-mode:fullscreen)').ma
 if('serviceWorker'in navigator&&!window.Capacitor)navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 function info(){const e=$('inst'),ios=/iPhone|iPad|iPod/.test(navigator.userAgent);if(APPLI)$('plein').hidden=true;
- if(!APPLI&&matchMedia('(pointer:coarse)').matches)e.textContent=ios?'Pour jouer en plein écran : touche Partager, puis « Sur l’écran d’accueil ». Installe le jeu avant de commencer, car la partie jouée ici ne le suivra pas.':'Pour jouer en plein écran : ouvre le menu du navigateur, puis « Ajouter à l’écran d’accueil ».';
+ if(!APPLI&&!ios&&!fsOK&&matchMedia('(pointer:coarse)').matches)e.textContent='Pour jouer en plein écran : ouvre le menu du navigateur, puis « Ajouter à l’écran d’accueil ».';
  else{const j=Math.floor((Date.now()-(+ls(COP)||0))/864e5);e.textContent=F.recolte>500&&j>=7?(ls(COP)?'Ta dernière copie de secours a '+j+' jours.':'Tu n’as pas encore de copie de secours.')+' Pense à en enregistrer une dans Sauvegardes.':''}
  e.hidden=!e.textContent}
-const demarreBase=demarre;demarre=h=>{demarreBase(h);info()};$('menuB').addEventListener('click',info);
+// la ferme voyage dans l'adresse (après le #, jamais envoyée au serveur) pour arriver dans l'application installée
+const flux=async(o,t)=>new Uint8Array(await new Response(new Blob([o]).stream().pipeThrough(t)).arrayBuffer());
+async function lien(){let b='';for(const c of await flux(JSON.stringify(etat()),new CompressionStream('deflate-raw')))b+=String.fromCharCode(c);return'#ferme='+btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+async function delien(){const m=location.hash.match(/^#ferme=([\w-]+)/);if(!m)return null;try{const o=Uint8Array.from(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));return valide(JSON.parse(new TextDecoder().decode(await flux(o,new DecompressionStream('deflate-raw')))))}catch(e){return null}}
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent);
+async function guide(){save();$('pan').classList.remove('on');$('gE').hidden=!F.recolte;let ok=false;if(F.recolte)try{history.replaceState(null,'',await lien());ok=true}catch(e){}$('gT').textContent=!F.recolte?'':ok?'Ta ferme part avec l’icône. Si elle est vide à l’ouverture, reprends ta copie dans Sauvegardes.':'Enregistre une copie de ta ferme avant : l’icône démarre avec une partie vide.';$('gp').classList.add('on')}
+$('gE').onclick=()=>$('sEnv').click();$('gX').onclick=()=>{$('gp').classList.remove('on');ouvre('Ta ferme t’attend.')};
+const demarreBase=demarre;demarre=async h=>{let d=null;if(!h&&!ls(CLE))d=await delien();if(APPLI&&location.hash)history.replaceState(null,'',location.pathname);demarreBase(h||d);if(d)save();info();if(IOS&&!APPLI&&!fsOK){$('plein').hidden=false;$('plein').onclick=guide}};$('menuB').addEventListener('click',info);
 const hot=window.claude&&window.claude.hot;if(hot&&hot.snapshot)hot.snapshot(()=>etat());
 hot&&hot.ready?hot.ready(demarre):demarre(hot&&hot.data);
 }
