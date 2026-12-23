@@ -1,0 +1,13 @@
+{
+  "name": "epivale",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "assemble": "node outils/assemble.mjs",
+    "joue": "node outils/serveur.mjs",
+    "essais": "node outils/assemble.mjs && node outils/essais.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.63.0"
+  }
+}

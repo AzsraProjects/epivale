@@ -4,8 +4,10 @@ Jeu de ferme 3D, jouable au doigt ou au clavier. Tous droits réservés : ce dé
 
 ## Fichiers
 
-- `www/` : le jeu complet. Aucune compilation, aucune dépendance en ligne.
-- `www/index.html` : tout le code du jeu.
+- `source/` : le code du jeu, à modifier ici.
+- `outils/` : assemblage, serveur local et essais.
+- `www/` : le jeu assemblé, celui qui est en ligne. Ne pas modifier `index.html` à la main.
+- `CLAUDE.md` : guide de reprise du projet.
 - `visuels/logo.png` : le logo en grande taille.
 - `www/sw.js` : fonctionnement hors ligne.
 - `.github/workflows/pages.yml` : met le jeu en ligne à chaque envoi sur `main`.
@@ -19,7 +21,7 @@ Dans le dépôt : **Settings**, **Pages**, **Source : GitHub Actions**. Ensuite,
 
 - La clé `faire-du-ble-1` et ses copies ne changent jamais de nom.
 - Tout nouveau format doit savoir relire les anciens (`charge` et `convertit`).
-- Augmenter `VERSION` dans `index.html` et `CACHE` dans `sw.js` à chaque version : le jeu garde alors une copie de la partie d'avant.
+- Augmenter `VERSION` dans `source/` à chaque version (`CACHE` suit tout seul) : le jeu garde alors une copie de la partie d'avant.
 - Changer d'adresse web, ou passer à l'application, repart d'un stockage vide : il faut transférer la partie avec un fichier ou un code (menu Sauvegardes).
 
 ## Plus tard : App Store et Google Play

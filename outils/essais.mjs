@@ -1,0 +1,83 @@
+// Essais avant publication : npm run essais. Ajouter "photos" pour garder des captures dans photos/.
+// La première fois : npm install, puis npx playwright install chromium
+import { chromium } from 'playwright';
+import { mkdirSync } from 'node:fs';
+import { serveur } from './serveur.mjs';
+await new Promise(ok => serveur.listen(0, ok));
+const U = `http://localhost:${serveur.address().port}/`, PH = process.argv.includes('photos'); if (PH) mkdirSync('photos', { recursive: true });
+let rate = 0; const dit = (n, ok, d = '') => { if (!ok) rate++; console.log((ok ? '  ok    ' : '  RATÉ  ') + n, d); };
+const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+// __test=1 coupe la boucle d'animation : le temps n'avance que par jeu.etape(dt) et jeu.dessin(dt)
+async function page(w = 852, h = 393) {
+  const c = await b.newContext({ viewport: { width: w, height: h }, isMobile: true, hasTouch: true }), g = await c.newPage();
+  g.on('pageerror', e => dit('erreur dans la page', false, String(e.stack || e).slice(0, 300)));
+  await g.addInitScript(() => { window.__test = 1; }); return g;
+}
+// une partie avancée : cinq mondes, domaine, quelques objets
+const avance = () => {
+  for (let i = 0; i < 5; i++) if (!jeu.ZS[i] && i != jeu.Z) jeu.ZS[i] = { L: { region: 1, poules: 1, four: 1, vaches: 1, patis: 1, quai: 1, moiss: 2, porteur: 2, pause: 1 }, p: {}, s: {}, bag: {}, moy: 0, pile: 0 };
+  Object.assign(jeu.L, { region: 1, poules: 1, four: 1, quai: 1, moiss: 2, porteur: 2 }); jeu.F.vendu = 1; jeu.J.arg = 54321;
+};
+const pret = async (g, w) => { await g.goto(U); await g.waitForTimeout(900); await g.evaluate(() => document.querySelector('#go').click()); await g.waitForTimeout(400); if (w) await g.evaluate(avance); };
+const tape = async (g, s) => { const q = await g.locator(s).boundingBox(); if (!q) throw new Error(s + ' invisible'); await g.touchscreen.tap(q.x + q.width / 2, q.y + q.height / 2); await g.waitForTimeout(450); };
+
+// mise en page : boutons trop petits (40 px), hors écran, textes coupés ou sous 12 px
+const CTRL = (sel)=>{const R=[...document.querySelectorAll(sel)].filter(e=>e.offsetParent!==null||getComputedStyle(e).position=='fixed'&&getComputedStyle(e).display!='none');const L=innerWidth,H=innerHeight,o=[],nom=e=>(e.id?'#'+e.id:'')+'.'+String(e.className).split(' ')[0]+' "'+(e.textContent||'').trim().slice(0,26)+'"';
+const vis=e=>{for(let q=e;q&&q!=document.body;q=q.parentElement){const c=getComputedStyle(q);if(c.display=='none'||c.visibility=='hidden'||+c.opacity<.05)return false}const r=e.getBoundingClientRect();return r.width>0&&r.height>0};
+const defil=e=>{for(let q=e.parentElement;q;q=q.parentElement){const c=getComputedStyle(q);if(/auto|scroll/.test(c.overflowY+c.overflowX)&&(q.scrollHeight>q.clientHeight+2||q.scrollWidth>q.clientWidth+2))return q}return null};
+for(const z of R)for(const e of z.querySelectorAll('*')){if(!vis(e)||e.classList.contains('hx'))continue;const r=e.getBoundingClientRect();
+ if(e.tagName=='BUTTON'){const w=Math.round(e.offsetWidth),h=Math.round(e.offsetHeight);if(w<40||h<40)o.push('petit '+w+'x'+h+' '+nom(e));const d=defil(e);if(!d&&(r.left<-1||r.top<-1||r.right>L+1||r.bottom>H+1))o.push('hors ecran '+nom(e))}
+ for(const n of e.childNodes)if(n.nodeType==3&&n.textContent.trim()){const f=parseFloat(getComputedStyle(e).fontSize);if(f<12)o.push('texte '+f+'px '+nom(e));const g=document.createRange();g.selectNodeContents(n);const t=g.getBoundingClientRect();
+  const b=e.closest('button,.ca,.ba,.li,.tu,.cil,.lg,.mo,.blo,header,.rc,#goal,#cash,#rate,.cor,.vol');if(b){const k=b.getBoundingClientRect(),m=getComputedStyle(b).borderRadius;if(!b.matches('.cor,.vol')&&(t.left<k.left-1||t.right>k.right+1||t.top<k.top-2||t.bottom>k.bottom+2)&&!e.matches('u'))o.push('texte coupe '+nom(e))}
+  if(e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).overflowX=='hidden')o.push('texte tronque '+nom(e))}}
+return[...new Set(o)]};
+console.log('Sauvegardes');
+{
+  const g = await page(); await pret(g, 1);
+  const s = await g.evaluate(() => { const e = JSON.stringify(jeu.etat()); localStorage.setItem('epivale-voxel-1', e); localStorage.setItem('faire-du-ble-1', e); return e; });
+  const E = () => g.evaluate(() => [Math.round(jeu.J.arg), jeu.ZS.length]), clef = () => g.evaluate(() => localStorage.getItem('faire-du-ble-1'));
+  await g.goto(U + 'manifest.webmanifest'); await g.evaluate(e => { localStorage.setItem('epivale-voxel-1', e); }, s);
+  await g.goto(U); await g.waitForTimeout(1300); let r = await E(); dit('la partie revient', r[0] >= 54321 && r[1] == 5, r);
+  await g.goto(U + 'voxel/'); await g.waitForTimeout(1300); r = await E(); dit('la partie revient par /voxel/', r[0] >= 54321 && r[1] == 5, r);
+  await g.goto(U + 'manifest.webmanifest'); await g.evaluate(e => { localStorage.clear(); localStorage.setItem('faire-du-ble-1', e); }, s);
+  await g.goto(U); await g.waitForTimeout(1500); r = await E(); dit('une très ancienne partie est reprise', r[1] == 5, r); dit('et sa clé reste intacte', await clef() === s);
+  await g.context().close();
+}
+console.log('Mondes');
+{
+  const g = await page(); await pret(g, 1);
+  for (let z = 0; z < 5; z++) dit('monde ' + z, await g.evaluate(z => { jeu.voyage(z, 1); const P = jeu.PL.filter(a => !a.off); for (let i = 0; i < 1500; i++) { const q = P[(i >> 4) * 7 % P.length]; jeu.J.x += (q.x - jeu.J.x) * .1; jeu.J.z += (q.z - jeu.J.z) * .1; jeu.etape(1 / 30); } jeu.dessin(.03); return jeu.Z == z && isFinite(jeu.J.arg); }, z));
+  await g.context().close();
+}
+console.log('Menus au doigt');
+for (const [w, h] of [[852, 393], [667, 375]]) {
+  const g = await page(w, h); await pret(g, 1); await g.evaluate(() => { for (let i = 0; i < 30; i++) jeu.etape(1 / 30); jeu.dessin(.1); document.querySelector('#rw').classList.remove('on'); document.querySelector('#amB').hidden = false; });
+  for (const [n, id] of [['Quêtes', '#cnB'], ['Voyage', '#zoneB'], ['Menu', '#menuB'], ['Améliorer', '#amB']]) {
+    const x = await g.locator(id).boundingBox({ timeout: 2000 }).catch(() => null); if (!x) { dit(`${n} ${w}`, false, 'invisible'); continue; }
+    const avant = await g.evaluate(() => document.querySelectorAll('.fen.on,.vol.on').length); await g.touchscreen.tap(x.x + x.width / 2, x.y + x.height / 2); await g.waitForTimeout(500);
+    const ouvert = await g.evaluate(() => document.querySelectorAll('.fen.on,.vol.on').length) != avant; if (PH) await g.screenshot({ path: `photos/${n}-${w}.png` });
+    const m = await g.evaluate(CTRL, '.fen.on,.vol.on,#shop.on,#am.on,#mm.on'); dit(`${n} ${w}x${h}, mise en page`, !m.length, m.slice(0, 3));
+    const c = await g.evaluate(() => { for (const e of document.querySelectorAll('.fx')) { const r = e.getBoundingClientRect(), x = r.x + r.width / 2, y = r.y + r.height / 2; if (r.width && document.elementFromPoint(x, y) == e) return [x, y]; } return null; });
+    if (c) await g.touchscreen.tap(...c); await g.waitForTimeout(500);
+    dit(`${n} ${w}x${h}`, ouvert && !!c && await g.evaluate(() => document.querySelectorAll('.fen.on,.vol.on').length) == avant);
+  }
+  await g.context().close();
+}
+console.log('Mini-jeux');
+{
+  const g = await page(); await pret(g, 1); const n = await g.evaluate(() => jeu.JEUX.length);
+  await g.evaluate(() => { jeu.evFin0(); jeu.evNait('jeu'); jeu.J.x = jeu.EV.x + 1; jeu.J.z = jeu.EV.z + 1; for (let i = 0; i < 40; i++) jeu.etape(1 / 30); jeu.dessin(.1); });
+  await tape(g, '#evB'); await g.waitForTimeout(700); dit('la borne ouvre un jeu au doigt', await g.evaluate(() => jeu.EV.on) == 1);
+  const sort = async () => { await g.evaluate(() => { jeu.EV.s = Math.max(1, jeu.EV.s); jeu.evFin(); }); await g.waitForSelector('#rw.on', { timeout: 9000 }); await g.evaluate(() => document.querySelector('#rwN').click()); await g.waitForTimeout(1000); return g.evaluate(() => !jeu.EV.on && !document.body.classList.contains('evj')); };
+  await sort();
+  for (let z = 0; z < n; z++) {
+    await g.evaluate(z => jeu.evOuvre(z), z); await g.waitForTimeout(900);
+    const o = await g.evaluate(z => { const J = jeu.JEUX[z]; for (let i = 0; i < 330 && jeu.EV.on == 1 && !jeu.EV.fini; i++) { if (i > 70 && i % 9 == 0) { J.tap(120 + (i * 37) % 600, 200); if (J.glisse) J.glisse(180 + (i * 37) % 600, 120); if (J.lache) J.lache(); } jeu.dessin(1 / 30); } return jeu.EV.on; }, z);
+    if (PH) await g.screenshot({ path: `photos/jeu-${z}.png` }); if (o == 1 || o == 2) { if (o == 2) { await g.waitForSelector('#rw.on', { timeout: 9000 }); } dit('jeu ' + z, o == 1 ? await sort() : true); if (o == 2) { await g.evaluate(() => document.querySelector('#rwN').click()); await g.waitForTimeout(1000); } } else dit('jeu ' + z, false, 'non ouvert');
+  }
+  await g.evaluate(() => jeu.evOuvre(1)); await g.waitForTimeout(900);
+  const v = await g.evaluate(() => { const l = [jeu.EV.nv2]; for (let i = 0; i < 1500 && jeu.EV.on == 1; i++) { jeu.dessin(1 / 30); if (l.at(-1) != jeu.EV.nv2) l.push(jeu.EV.nv2); } return l.join() + ' ' + jeu.EV.fini; });
+  dit('plateforme : deux cœurs, la troisième chute arrête', v == '2,1,0 1', v);
+  await g.context().close();
+}
+await b.close(); serveur.close(); console.log(rate ? `\n${rate} essai(s) raté(s) : ne pas publier` : '\nTout est bon'); process.exit(rate ? 1 : 0);
