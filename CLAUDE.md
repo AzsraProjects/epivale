@@ -10,8 +10,16 @@ En ligne : https://azsraprojects.github.io/epivale/ (et `/voxel/`, même jeu, po
 - `npm run assemble` : met les morceaux bout à bout (ordre des noms), vérifie la syntaxe et les fonctions en double.
 - `npm run joue` : le jeu sur http://localhost:8127.
 - `npm run essais` : assemble puis teste. Première fois : `npm install`, puis `npx playwright install chromium`. `node outils/essais.mjs photos` garde des captures dans `photos/`.
-- **Publier** : augmenter `VERSION` (`grep -rn "const VERSION" source`), `npm run essais` sans échec, puis commit et push sur `main`. GitHub Actions met en ligne en une minute environ. Ne publier que si le propriétaire l'a demandé ou approuvé.
+- **Publier** : augmenter `VERSION` (`grep -rn "const VERSION" source`), `npm run essais` sans échec, puis commit et push sur `main`. GitHub Actions met en ligne en une minute environ, vérifier ensuite que le site sert la nouvelle version.
+- **Les changements se font sur le site en ligne** : le propriétaire et quelques testeurs jouent sur https://azsraprojects.github.io/epivale/, pas en local. Une modification demandée se publie dès que les essais passent, sans attendre de test local. Demander d'abord seulement si elle est ambiguë ou risque de casser une partie.
 - Le dépôt est public : ne jamais y mettre de sauvegarde de joueur, d'information personnelle ni de clé.
+
+### Plusieurs discussions en même temps
+
+- Chaque discussion travaille dans son propre dossier et sa propre branche : `npm run discussion -- <nom>` crée `../epivale-<nom>` depuis main à jour. `npm run discussion -- liste` montre les dossiers, `npm run discussion -- fin <nom>` en range un (refusé s'il reste des changements).
+- Le dossier `epivale` reste sur main. Ne jamais travailler à deux dans le même dossier.
+- `npm run joue` prend 8127, ou le port libre suivant si une autre discussion l'occupe : donner l'adresse affichée.
+- Augmenter `VERSION` seulement au moment de publier. Avant de publier : récupérer main (`git fetch origin main`, puis `git rebase origin/main`), relancer les essais, puis pousser sur main (`git push origin HEAD:main`). Si deux discussions ont touché aux mêmes lignes, prévenir le propriétaire avant de trancher.
 
 ## Règles qui ne bougent pas
 
@@ -48,10 +56,10 @@ Vies : `vies:2`, puis `if(!evVie())return;` à chaque mort. La suivante arrête 
 - iOS récent ne vibre que si un vrai doigt bascule un interrupteur (`.hx`). Le mode économie d'énergie peut limiter Safari à 30 images par seconde.
 - Les réglages de difficulté viennent de robots : à ajuster selon les retours.
 
-## Où on en est (v18, 23 décembre 2026)
+## Où on en est (v19, 23 décembre 2026)
 
-Fait : cinq mondes, domaine, village, chapitres, mine, archipel, pêche, foire, Noël, onze mini-jeux, poule d'or et colis, deux vies dans le jeu de plateforme.
+Fait : cinq mondes, domaine, village, chapitres, mine, archipel, pêche, foire, Noël, onze mini-jeux, poule d'or et colis, deux vies dans le jeu de plateforme et dans la luge. Pommes (`JEUX[6]`) adoucies en v19 : glisser relatif, panier plus large, chute plus lente ; paliers inchangés, à revoir selon les retours. Essais : ils attendent la fin des transitions (le rendu logiciel du navigateur de test peut les figer plus d'une seconde).
 
-**À faire tout de suite, demandé et validé :** la règle des deux cœurs dans la **luge** (`JEUX[2]`). Chaque choc (sapin, rocher, bonhomme de neige) prend un cœur à la place des 4 points perdus, et le troisième arrête la partie sur le score.
+Idée en discussion : un style graphique en gros cubes visibles (relief en paliers, ombre douce dans les coins, vue de biais fixe), à essayer sur une scène à part avant de toucher au jeu.
 
 Ensuite, selon les retours : difficulté des mini-jeux, camions, outils et rochers de cristal à resculpter, chargement plus rapide, décors des autres fêtes, passage par Capacitor pour les magasins (demande un Mac et des comptes développeur).

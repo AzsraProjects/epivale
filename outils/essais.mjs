@@ -67,17 +67,31 @@ console.log('Mini-jeux');
 {
   const g = await page(); await pret(g, 1); const n = await g.evaluate(() => jeu.JEUX.length);
   await g.evaluate(() => { jeu.evFin0(); jeu.evNait('jeu'); jeu.J.x = jeu.EV.x + 1; jeu.J.z = jeu.EV.z + 1; for (let i = 0; i < 40; i++) jeu.etape(1 / 30); jeu.dessin(.1); });
-  await tape(g, '#evB'); await g.waitForTimeout(700); dit('la borne ouvre un jeu au doigt', await g.evaluate(() => jeu.EV.on) == 1);
-  const sort = async () => { await g.evaluate(() => { jeu.EV.s = Math.max(1, jeu.EV.s); jeu.evFin(); }); await g.waitForSelector('#rw.on', { timeout: 9000 }); await g.evaluate(() => document.querySelector('#rwN').click()); await g.waitForTimeout(1000); return g.evaluate(() => !jeu.EV.on && !document.body.classList.contains('evj')); };
+  // la transition peut rester figée un moment dans le navigateur de test (rendu logiciel) : attendre qu'elle soit finie plutôt qu'un délai fixe,
+  // car le jeu ignore une transition demandée pendant une autre
+  const ouvert = () => g.waitForFunction(() => jeu.EV.on == 1 && document.querySelector('#iris').style.display != 'grid', null, { timeout: 12000 }).then(() => 1, () => 0);
+  const ferme = () => g.waitForFunction(() => !jeu.EV.on && !document.body.classList.contains('evj') && document.querySelector('#iris').style.display != 'grid', null, { timeout: 12000 }).then(() => true, () => false);
+  await tape(g, '#evB'); dit('la borne ouvre un jeu au doigt', await ouvert());
+  const sort = async () => { await g.evaluate(() => { jeu.EV.s = Math.max(1, jeu.EV.s); jeu.evFin(); }); await g.waitForSelector('#rw.on', { timeout: 9000 }); await g.evaluate(() => document.querySelector('#rwN').click()); return ferme(); };
   await sort();
   for (let z = 0; z < n; z++) {
-    await g.evaluate(z => jeu.evOuvre(z), z); await g.waitForTimeout(900);
+    await g.evaluate(z => jeu.evOuvre(z), z); await ouvert(); await g.waitForTimeout(300);
     const o = await g.evaluate(z => { const J = jeu.JEUX[z]; for (let i = 0; i < 330 && jeu.EV.on == 1 && !jeu.EV.fini; i++) { if (i > 70 && i % 9 == 0) { J.tap(120 + (i * 37) % 600, 200); if (J.glisse) J.glisse(180 + (i * 37) % 600, 120); if (J.lache) J.lache(); } jeu.dessin(1 / 30); } return jeu.EV.on; }, z);
-    if (PH) await g.screenshot({ path: `photos/jeu-${z}.png` }); if (o == 1 || o == 2) { if (o == 2) { await g.waitForSelector('#rw.on', { timeout: 9000 }); } dit('jeu ' + z, o == 1 ? await sort() : true); if (o == 2) { await g.evaluate(() => document.querySelector('#rwN').click()); await g.waitForTimeout(1000); } } else dit('jeu ' + z, false, 'non ouvert');
+    if (PH) await g.screenshot({ path: `photos/jeu-${z}.png` }); if (o == 1 || o == 2) { if (o == 2) { await g.waitForSelector('#rw.on', { timeout: 9000 }); } dit('jeu ' + z, o == 1 ? await sort() : true); if (o == 2) { await g.evaluate(() => document.querySelector('#rwN').click()); await ferme(); } } else dit('jeu ' + z, false, 'non ouvert');
   }
-  await g.evaluate(() => jeu.evOuvre(1)); await g.waitForTimeout(900);
+  await g.evaluate(() => jeu.evOuvre(1)); await ouvert(); await g.waitForTimeout(300);
   const v = await g.evaluate(() => { const l = [jeu.EV.nv2]; for (let i = 0; i < 1500 && jeu.EV.on == 1; i++) { jeu.dessin(1 / 30); if (l.at(-1) != jeu.EV.nv2) l.push(jeu.EV.nv2); } return l.join() + ' ' + jeu.EV.fini; });
   dit('plateforme : deux cœurs, la troisième chute arrête', v == '2,1,0 1', v);
+  await g.waitForSelector('#rw.on', { timeout: 9000 }); await g.evaluate(() => document.querySelector('#rwN').click()); await ferme(); await g.evaluate(() => jeu.evOuvre(2)); await ouvert(); await g.waitForTimeout(300);
+  // luge : un rocher posé devant la luge à chaque fois qu'elle n'est plus sonnée
+  const u = await g.evaluate(() => { const E = jeu.EV, J = jeu.JEUX[2], l = [E.nv2]; let s = E.s, baisse = 0;
+    for (let i = 0; i < 1500 && E.on == 1; i++) { if (!E.inv && !E.fini && !E.l.some(q => q.k == 'R' && !q.fin && q.m.position.z > 1)) J.met('R', 2.5, E.lu.position.x); jeu.dessin(1 / 30); if (E.s < s) baisse = 1; s = E.s; if (l.at(-1) != E.nv2) l.push(E.nv2); }
+    return l.join() + ' ' + E.fini + ' ' + baisse; });
+  dit('luge : deux cœurs, le troisième choc arrête, sans perte de points', u == '2,1,0 1 0', u);
+  await g.waitForSelector('#rw.on', { timeout: 9000 }); await g.evaluate(() => document.querySelector('#rwN').click()); await ferme(); await g.evaluate(() => jeu.evOuvre(6)); await ouvert(); await g.waitForTimeout(300);
+  // pommes : une tape ne bouge pas le panier, glisser le déplace d'autant, où que soit le doigt
+  const a = await g.evaluate(() => { const E = jeu.EV, J = jeu.JEUX[6], W = jeu.ecran()[0]; J.tap(W * .8); const t = E.cx; J.glisse(W * .9); const d = E.cx; J.lache(); J.tap(W * .1); J.glisse(W * .05); return [t, d > 0.5, E.cx < d].join(); });
+  dit('pommes : le panier suit le glissé, pas la tape', a == '0,true,true', a);
   await g.context().close();
 }
 await b.close(); serveur.close(); console.log(rate ? `\n${rate} essai(s) raté(s) : ne pas publier` : '\nTout est bon'); process.exit(rate ? 1 : 0);

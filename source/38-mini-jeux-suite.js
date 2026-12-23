@@ -30,7 +30,7 @@ JEUX.unshift(
   h.position.set(0,EV.y,0);h.visible=!EV.inv||sin(t0*40)>-.3;h.rotation.y=PI/2-.35;const s=EV.air?.9:sin(t0*19)*1;h.jg.rotation.x=s;h.jd.rotation.x=-s;h.bg.rotation.x=EV.air?-2.6:-s;h.bd.rotation.x=EV.air?-2.6:s;EV.tz=EV.sa==2?(EV.tz||0)+dt*13:0;h.rotation.z=0;h.rotation.x=0;if(EV.sa==2&&EV.tz<6.28){h.rotation.order='YXZ';h.rotation.x=EV.tz}
   EV.oy=(EV.oy||0)+((max(-.4,EV.y-1)*.45)-(EV.oy||0))*min(1,dt*3)},
  tap(){EV.ap=1;if(EV.sa<2&&(EV.sa||!EV.air||EV.sa<1)){EV.sa=EV.air?2:1;EV.v=EV.sa==2?9.6:11;EV.tz=0;bip(EV.sa==2?620:440,.13,'triangle',.09);vib('t');evEclat(['#ffffff'],0,EV.y+.1,.3,4,2.4)}},lache(){EV.ap=0}},
-{d:38,ciel:'#cfe9ff',cam:[0,4.9,10.6,0,.5,-2.6],or:[45,90,145],/* la luge */
+{d:38,vies:2,ciel:'#cfe9ff',cam:[0,4.9,10.6,0,.5,-2.6],or:[45,90,145],/* la luge : chaque choc prend un cœur, le troisième arrête la partie */
  fait(){eM('piste',0,0,-24);EV.h=evHeros();EV.lu=eM('luge',0,0,3.4);EV.cx=0;EV.l=[];EV.w=0;EV.w2=1;EV.y=0;EV.v=0;EV.inv=0;EV.li=0;for(let i=0;i<22;i++)this.met('B',alea(-46,4))},
  met(k,z=-48,x){if(x==null)x=k=='B'?(random()<.5?-1:1)*alea(6.6,11):alea(-4.8,4.8);const g=({B:'sapE',S:'sapE',R:'roc',K:'kdo',O:'kdoO',T:'trem',N:'bonh',I:'plaqN'})[k];const m=eM(g,x,k=='K'||k=='O'?.2:0,z,k=='B'?alea(.9,1.5):k=='S'?.85:1);EV.l.push({k,m});return m},
  pas(dt){const v=13+EV.pr*13,h=EV.h,L1=EV.lu,D=v*dt*(EV.inv>.7?.45:1);
@@ -43,7 +43,7 @@ JEUX.unshift(
   for(let i=EV.l.length;i--;){const q=EV.l[i],p=q.m.position;p.z+=D;const s=min(1,(p.z+49)/7);if(q.k=='K'||q.k=='O'){q.m.rotation.y+=dt*2.6;p.y=.35+sin(t0*4+p.z)*.12}if(q.s0==null)q.s0=q.m.scale.x;q.m.scale.setScalar(q.s0*max(.02,s));if(p.z>10){evOte(q.m);EV.l.splice(i,1);continue}
    if(q.fin||q.k=='B'||q.k=='I'||abs(p.z-3.1)>.85)continue;const dx=abs(p.x-L1.position.x);if((q.k=='K'||q.k=='O')&&dx<1.05&&EV.y<2.6){EV.co=(EV.co||0)+1;evOte(q.m);EV.l.splice(i,1);evPlus(q.k=='O'?6:1,p.x,1.8,3,q.k=='O');evSon(EV.co%16);evEclat(q.k=='O'?['#ffd84a','#ffffff']:['#ff6fa5','#fff1d6'],p.x,.8,3,q.k=='O'?14:5,4)}
    else if(q.k=='T'&&dx<1.5&&EV.y<.6){q.fin=1;EV.v=11.5;EV.y=.02;evPlus(4,p.x,2.4,3,1);[392,523,784].forEach((f,k)=>bip(f,.12,'triangle',.1,k*.06));vib('g')}
-   else if('SRN'.includes(q.k)&&dx<.92&&EV.y<1.3&&!EV.inv){q.fin=1;evRate();evPlus(-4,p.x,2.2,3);EV.inv=1.3;EV.sq=.45;evEclat(q.k=='R'?['#9fb0c8','#ffffff']:['#ffffff','#3aa673'],p.x,1,3,18,6);evT(.5,u=>{p.y=u*3;q.m.rotation.x=-u*5})}}},
+   else if('SRN'.includes(q.k)&&dx<.92&&EV.y<1.3&&!EV.inv){q.fin=1;evRate();EV.inv=1.3;EV.sq=.45;evEclat(q.k=='R'?['#9fb0c8','#ffffff']:['#ffffff','#3aa673'],p.x,1,3,18,6);evT(.5,u=>{p.y=u*3;q.m.rotation.x=-u*5});if(!evVie())return}}},
  tap(X){EV.cx=max(-4.8,min(4.8,(X/LX*2-1)*5.6))},glisse(X){EV.cx=max(-4.8,min(4.8,(X/LX*2-1)*5.6))}},
 {d:36,ciel:'#8fe0f2',cam:[0,0,11.6,0,0,0],or:[22,42,66],/* on tranche tout ce qui vole, sauf le crabe */
  fait(){eM('mer',0,0,-5);eM('palmE',-8.6,-4.6,-3.4,2);eM('palmE',8.8,-4.8,-3.4,2.2);EV.l=[];EV.w=.2;EV.li=null;EV.tp=[];EV.nc=0;EV.tc=0},
