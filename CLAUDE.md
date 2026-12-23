@@ -24,7 +24,7 @@ En ligne : https://azsraprojects.github.io/epivale/ (et `/voxel/`, même jeu, po
 ## Règles qui ne bougent pas
 
 1. **Ne jamais perdre ni casser une partie.** Des gens jouent tous les jours. Ne jamais renommer `epivale-voxel-1` (copies `-copie0..2`, `-avant`, `-illisible`) ni toucher à `faire-du-ble-1`. Un nouveau champ du domaine se déclare dans `DO0()` avec sa valeur par défaut, et une ancienne partie doit toujours se relire.
-2. Les sauvegardes sont signées (champ `sg`, codes `EPI2:`) contre la triche simple. Garder `scelle`, `sain`, `assainit`.
+2. Les sauvegardes sont signées (champ `sg`, codes `EPI2:`) contre la triche simple. Garder `scelle`, `sain`, `assainit`. Ne jamais changer la clé `CLS` : toutes les parties passeraient pour retouchées. Tout le jeu tient dans `(()=>{ ... })()` (début de `10`, fin de `41`) : rien sur `window`, et `window.jeu` n'existe qu'avec `window.__test` (essais). Une sauvegarde au sceau faux, ou sans sceau alors qu'une copie scellée existe, passe derrière les copies saines, et la triche est comptée dans `DO.fa` (annonce des poules). Une vieille partie sans aucune copie scellée n'est jamais visée : un faux positif est pire qu'une triche ratée. Sans serveur, un tricheur déterminé passera toujours : on relève la barre, on ne promet rien.
 3. **60 images par seconde au minimum**, partout.
 4. Pas de tutoriel ni de consigne écrite : on découvre, comme dans Minecraft, mais ça doit être intuitif.
 5. Pas de remise à zéro (prestige). Progression longue et difficile, chaque monde nettement plus cher que le précédent. Pas de nombres énormes.
@@ -51,15 +51,22 @@ Vies : `vies:2`, puis `if(!evVie())return;` à chaque mort. La suivante arrête 
 
 - Tester avec un **vrai doigt** (`touchscreen.tap`), jamais `.click()` : l'interface est en `pointer-events:none`, chaque bouton doit le rétablir, et un `preventDefault` global a une liste d'exceptions.
 - L'écran peut être tourné en CSS : passer par `px(e)`, `py(e)`, `LX`, `LY`.
-- `window.__test=1` arrête la boucle, et `t0` n'avance plus. Pour un vrai délai : `performance.now()`.
+- `window.__test=1` arrête la boucle, et `t0` n'avance plus. Pour un vrai délai : `performance.now()`. Sans `__test`, `window.jeu` n'existe pas.
+- Les gains d'absence se comptent à froid (`charge`) et au retour à chaud (`rattrape`, sur `visibilitychange`) : garder les deux d'accord.
+- Plusieurs navigateurs de test en même temps (agents, autres discussions) peuvent faire rater des essais de mini-jeux par lenteur : relancer avant de conclure.
 - Écrire dans la page à chaque image coûte cher sur téléphone : préférer `transform`, regrouper les textes.
 - iOS récent ne vibre que si un vrai doigt bascule un interrupteur (`.hx`). Le mode économie d'énergie peut limiter Safari à 30 images par seconde.
 - Les réglages de difficulté viennent de robots : à ajuster selon les retours.
 
-## Où on en est (v21, 23 décembre 2026)
+## Où on en est (v22, 24 décembre 2026)
 
-Fait : cinq mondes, domaine, village, chapitres, mine, archipel, pêche, foire, Noël, onze mini-jeux, poule d'or et colis, deux vies dans le jeu de plateforme et dans la luge. Pommes (`JEUX[6]`) adoucies en v19 : glisser relatif, panier plus large, chute plus lente ; paliers inchangés, à revoir selon les retours. Essais : ils attendent la fin des transitions (le rendu logiciel du navigateur de test peut les figer plus d'une seconde).
+Fait : cinq mondes, domaine, village, chapitres, mine, archipel, pêche, foire, Noël, onze mini-jeux, poule d'or et colis, deux vies dans le jeu de plateforme et dans la luge. Pommes (`JEUX[6]`) adoucies en v19. Nouvelle lumière pour tous depuis la v21 (`STY2`, `?style=1` pour l'ancienne).
 
-**Nouveau rendu** (règle 6), validé et pour tous depuis la v21 : `STY2` dans `23`, `?style=1` garde l'ancien sur l'appareil (`epivale-style`), `?style=2` revient au nouveau. Étape 1 faite : lumière (ambiante plus faible, soleil chaud, côté ombre bleuté, bords plus sombres), posée autour de `ren.render` par `styAv`/`styAp` sans toucher aux réglages du jour et de la nuit ; hors mine et maison, pas encore dans les mini-jeux. Le propriétaire joue par l'icône : une adresse d'essai ne lui sert pas, préférer un interrupteur dans le menu pour les essais suivants. Étapes suivantes, une à la fois : ombres douces dans les coins et sous les objets, halo autour des sources de lumière, moins de détails (blé plus gros et moins dense).
+v22 :
+- Ombres douces en essai : interrupteur « Ombres douces » du menu (`OMB`, clé `epivale-voxel-1-omb`, éteint par défaut, recharge le jeu). Filtrage PCF, rayon 3 pour le décor, 2 pour ce qui bouge. À rendre par défaut si le propriétaire valide et si les 60 images par seconde tiennent sur téléphone.
+- Anti-triche (règle 2).
+- Progression, d'après un robot joueur (mesures : monde 2 → 3 en 223 min de jeu continu, 10 h réelles ; monde 3 → 4 en 53 h réelles, la moitié des séances sans achat) : absence comptée au retour à chaud (bug), domaine ouvert dès 2 mondes et un quai (`domOK`), statue en 3 niveaux (+50 % de ventes par niveau après le premier), porte `REGC` [5e5, 8e6, 1,2e8, 2e9]. Attendu : 167 min et 417 min de jeu continu, aucune séance sans achat. Reste à surveiller : monde 4 → 5 (environ 82 h de jeu continu avant ces changements). Idée écartée pour l'instant : acompte sur la porte (un appui long viderait la bourse).
+
+Étapes graphiques suivantes, une à la fois : halo autour des sources de lumière, moins de détails (blé plus gros et moins dense). Pour les essais, un interrupteur du menu : le propriétaire joue par l'icône.
 
 Ensuite, selon les retours : difficulté des mini-jeux, camions, outils et rochers de cristal à resculpter, chargement plus rapide, décors des autres fêtes, passage par Capacitor pour les magasins (demande un Mac et des comptes développeur).

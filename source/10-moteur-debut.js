@@ -1,4 +1,5 @@
-{
+/* tout le jeu tient dans une fonction : rien n'est posé sur window, la console ne peut pas appeler donne(), save()... */
+(()=>{
 const $=i=>document.getElementById(i),T=window.THREE,{sin,cos,min,max,abs,PI,hypot,floor,ceil,random}=Math;
 let LX=innerWidth,LY=innerHeight,ROT=false;const px=e=>ROT?e.clientY:e.clientX,py=e=>ROT?innerWidth-e.clientX:e.clientY; // écran logique : tourné d’un quart de tour si le téléphone reste en portrait
 if(!window.THREE)$('goal').textContent='La 3D n’a pas pu se charger. Vérifie ta connexion et recharge.';
@@ -49,7 +50,7 @@ const PADS={
  patis:{x:-7,z:-28.5,cout:[1600],n:()=>Z.b[3],i:()=>TY[4],s:()=>L.vaches},
  upVaches:{x:7,z:-25,cout:[720,1600,3500],n:()=>Z.b[2]+' : vitesse',i:()=>TY[3],s:()=>L.vaches},
  upPatis:{x:-7,z:-24.2,cout:[2400,5500],n:()=>Z.b[3]+' : vitesse',i:()=>TY[4],s:()=>L.patis},
- statue:{x:0,z:-29,cout:[10000],n:'Statue en or',i:()=>'statue'+Zc,s:()=>L.patis},
+ statue:{x:0,z:-29,cout:[10000,20000,40000],n:'Statue en or',i:()=>'statue'+Zc,s:()=>L.patis},
  caisse:{x:0,z:.2,cout:[110,360,1200,4100,11000],inf:2.28,n:'Grosses commandes',i:'client',s:()=>L.porteur},
  quai:{x:10.3,z:3.1,cout:[130],n:'Quai camion',i:'camion',s:()=>L.porteur},
  tapOeuf:{x:10,z:-5.3,cout:[220],n:()=>'Tapis : '+NOM[TY[1]],i:'tapis',s:()=>L.upPoules},

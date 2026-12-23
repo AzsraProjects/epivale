@@ -1,5 +1,5 @@
 /* ========== LE DOMAINE : jeu ========== */
-let dom=false;const DO={},DO0=()=>({it:[],lvl:0,vu:0,co:30,bo:0,ba:0,sa:0,ou:0,sac:{bois:0,pierre:0},res:{bois:0,pierre:0},inv:{},cmd:[],mi:{cuivre:0,fer:0,or:0,gemme:0},mp:0,mf:{},st:{},ra:[0,0,0,0,0],po:{},su:{},ob:{},ov:{},ar:{gs:0,s:0,ch:[],ca:[],en:null,il:[],c:0,gi:null,vo:[],vj:0,av:0},mq:null,pi:0,la:0,vi:[],h:9,j:1,ce:{},cv:0,cp:0,cl:{},c2:null,moi:null,ma:null,fo:null,et:0,ac:{},ev:{}});Object.assign(DO,DO0());
+let dom=false;const DO={},DO0=()=>({fa:0,it:[],lvl:0,vu:0,co:30,bo:0,ba:0,sa:0,ou:0,sac:{bois:0,pierre:0},res:{bois:0,pierre:0},inv:{},cmd:[],mi:{cuivre:0,fer:0,or:0,gemme:0},mp:0,mf:{},st:{},ra:[0,0,0,0,0],po:{},su:{},ob:{},ov:{},ar:{gs:0,s:0,ch:[],ca:[],en:null,il:[],c:0,gi:null,vo:[],vj:0,av:0},mq:null,pi:0,la:0,vi:[],h:9,j:1,ce:{},cv:0,cp:0,cl:{},c2:null,moi:null,ma:null,fo:null,et:0,ac:{},ev:{}});Object.assign(DO,DO0());
 const TAILLE=[13,17,21,25],MT=['bois','pierre'];
 const SACD=()=>[20,35,60,100,160][DO.sa],RESM=()=>150+DO.ba*100;
 // ateliers : améliorations payées en cœurs

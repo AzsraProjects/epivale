@@ -43,10 +43,40 @@ console.log('Sauvegardes');
   await g.goto(U); await g.waitForTimeout(1500); r = await E(); dit('une très ancienne partie est reprise', r[1] == 5, r); dit('et sa clé reste intacte', await clef() === s);
   await g.context().close();
 }
+console.log('Triche');
+{
+  // en vrai (sans __test), rien du jeu n'est posé sur window
+  const c = await b.newContext({ viewport: { width: 852, height: 393 }, isMobile: true, hasTouch: true }), p = await c.newPage(); p.on('pageerror', e => dit('erreur dans la page', false, String(e.stack || e).slice(0, 300)));
+  await p.goto(U); await p.waitForTimeout(1200);
+  dit('console fermée : ni jeu, ni donne, ni save, ni hmac', await p.evaluate(() => [window.jeu, window.donne, window.save, window.hmac, window.charge].every(x => x === undefined)));
+  await c.close();
+  // f retouche la sauvegarde principale ; c : avec une copie scellée à côté
+  const cas = [['partie honnête', '', 1, 0], ['vieille partie sans sceau ni copie', 'delete d.sg', 0, 0], ['sceau faux', 'd.arg = 1e12', 1, 1], ['sceau retiré', 'd.arg = 1e12; delete d.sg', 1, 1]];
+  for (const [n, f, cp, tr] of cas) {
+    const g = await page(); await pret(g, 1); const e = await g.evaluate(() => JSON.stringify(jeu.etat()));
+    await g.goto(U + 'manifest.webmanifest'); await g.evaluate(([e, f, cp]) => { localStorage.clear(); const d = JSON.parse(e); new Function('d', f)(d); localStorage.setItem('epivale-voxel-1', JSON.stringify(d)); if (cp) localStorage.setItem('epivale-voxel-1-copie0', e); }, [e, f, cp]);
+    await g.goto(U); await g.waitForTimeout(1500); const r = await g.evaluate(() => [Math.round(jeu.J.arg), jeu.DO.fa || 0, jeu.ZS.length]);
+    dit('sauvegarde : ' + n, (tr ? r[0] < 1e9 && r[1] >= 1 : r[0] >= 54321 && r[1] == 0) && r[2] == 5, r);
+    await g.context().close();
+  }
+}
 console.log('Mondes');
 {
   const g = await page(); await pret(g, 1);
   for (let z = 0; z < 5; z++) dit('monde ' + z, await g.evaluate(z => { jeu.voyage(z, 1); const P = jeu.PL.filter(a => !a.off); for (let i = 0; i < 1500; i++) { const q = P[(i >> 4) * 7 % P.length]; jeu.J.x += (q.x - jeu.J.x) * .1; jeu.J.z += (q.z - jeu.J.z) * .1; jeu.etape(1 / 30); } jeu.dessin(.03); return jeu.Z == z && isFinite(jeu.J.arg); }, z));
+  await g.context().close();
+}
+console.log('Progression');
+{
+  const g = await page(); await pret(g, 1);
+  // retour à chaud : le téléphone a gardé le jeu en mémoire une heure
+  const r = await g.evaluate(() => { for (let i = 0; i < 60; i++) jeu.etape(1 / 30); jeu.J.moy = jeu.J.pw = 50; let H = true; Object.defineProperty(document, 'hidden', { configurable: true, get: () => H });
+    const ev = () => document.dispatchEvent(new Event('visibilitychange', { bubbles: true })); ev(); const a = jeu.J.arg, n0 = Date.now; Date.now = () => n0() + 3600e3; H = false; ev(); Date.now = n0; return [a, jeu.J.arg]; });
+  dit('retour à chaud : l\'absence rapporte', r[1] > r[0] + 1000, r.map(Math.round));
+  const d = await g.evaluate(() => { const Z1 = jeu.ZS[1], q = Z1.L.quai; jeu.DO.vu = 0; Z1.L.quai = 1; const a = jeu.domOK(); Z1.L.quai = 0; const b = jeu.domOK(); Z1.L.quai = q; return [a, b].join(); });
+  dit('domaine ouvert dès deux mondes et un quai', d == 'true,false', d);
+  const p = await g.evaluate(() => { const k = jeu.ZN[jeu.Z].it[0], s = jeu.L.statue; jeu.L.statue = 1; const a = jeu.prix(k); jeu.L.statue = 3; const b = jeu.prix(k); jeu.L.statue = s; return Math.round(b / a * 10) / 10; });
+  dit('statue niveau 3 : ventes doublées', p == 2, p);
   await g.context().close();
 }
 console.log('Rendu');
@@ -59,6 +89,12 @@ console.log('Rendu');
   await g.context().close();
   const h = await page(); await h.goto(U); await h.waitForTimeout(900); dit('nouveau rendu par défaut', await h.evaluate(() => jeu.STY2));
   await h.context().close();
+  // ombres douces : l'interrupteur du menu, au doigt, recharge le jeu sans perdre la partie
+  const o = await page(); await pret(o, 1); await o.evaluate(() => { jeu.J.arg = 777777; for (let i = 0; i < 30; i++) jeu.etape(1 / 30); jeu.dessin(.1); });
+  const av = await o.evaluate(() => jeu.OMB); await tape(o, '#menuB'); await o.waitForTimeout(400); await o.locator('#ombB').scrollIntoViewIfNeeded(); await tape(o, '#ombB'); await o.waitForTimeout(2500);
+  const ap = await o.evaluate(() => [jeu.OMB, Math.round(jeu.J.arg) >= 777777]); await o.evaluate(() => { for (let i = 0; i < 10; i++) jeu.dessin(1 / 30); });
+  dit('ombres douces : l\'interrupteur au doigt, la partie reste', av === false && ap.join() == 'true,true', [av, ...ap]);
+  await o.context().close();
 }
 console.log('Menus au doigt');
 for (const [w, h] of [[852, 393], [667, 375]]) {

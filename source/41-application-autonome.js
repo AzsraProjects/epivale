@@ -16,4 +16,4 @@ $('gE').onclick=()=>$('sEnv').click();$('gX').onclick=()=>{$('gp').classList.rem
 const demarreBase=demarre;demarre=async h=>{let d=null;if(!h&&!ls(CLE))d=await delien();if(APPLI&&location.hash)history.replaceState(null,'',location.pathname);demarreBase(h||d);if(d)save();info();if(IOS&&!APPLI&&!fsOK){$('plein').hidden=false;$('plein').onclick=guide}};$('menuB').addEventListener('click',info);
 const hot=window.claude&&window.claude.hot;if(hot&&hot.snapshot)hot.snapshot(()=>etat());
 hot&&hot.ready?hot.ready(demarre):demarre(hot&&hot.data);
-}
+})();

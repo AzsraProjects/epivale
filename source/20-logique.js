@@ -2,7 +2,7 @@
 const J={arg:0,pile:0,gain:0,bag:{},x:0,z:-1.5,ry:PI,ph:0,vit:0,sw:0,cd:0,vx:0,vz:0,still:0};
 const TY=[...ZN[0].it];TY.forEach(k=>J.bag[k]=0);
 const palier=k=>{const v=F.v[k]||0;let i=0;while(v>=SEUILS[i])i++;return i};
-const tot=b=>TY.reduce((s,k)=>s+(b[k]||0),0),capa=()=>SAC(L.sac),prix=k=>max(1,Math.round(Z.prix[TY.indexOf(k)]*Z.pm*BONUS_PUB**L.pub*BONUS_PALIER**palier(k)*bonus()*arch(Zc)*(1+effet('prix')*.05)*(1+(DO.cp||0)*.05)));
+const tot=b=>TY.reduce((s,k)=>s+(b[k]||0),0),capa=()=>SAC(L.sac),prix=k=>max(1,Math.round(Z.prix[TY.indexOf(k)]*Z.pm*BONUS_PUB**L.pub*BONUS_PALIER**palier(k)*bonus()*arch(Zc)*(1+effet('prix')*.05)*(1+(DO.cp||0)*.05)*(1+.5*max(0,(L.statue||0)-1))));
 // stocks : in = on y dépose, out = on y prend
 const S=[];
 const st=(id,k,x,y,z,mx,dir,bati,px,pz)=>{const c={id,k,x,y,z,mx,dir,bati,px,pz,n:0,vol:0,me:mx,res:0};c.mx=dir=='comptoir'?1e6:dir=='in'?160:200;if(bati&&dir!='comptoir')c.mesh=fixe(cadre(x,z,1.5,1.5,dir=='in'?'#2b7fb8':'#ffc52e'),0,0,0,false);S.push(c);return S[id]=c};
