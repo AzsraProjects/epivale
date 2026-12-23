@@ -1706,9 +1706,9 @@ function temps(dt){const v=DO.h>=20.5||DO.h<6?1.5:.9;DO.h+=dt*24/JOURNEE*v;if(DO
  if((metT-=dt)<=0){meteo=meteo?0:random()<.42?1:0;metT=meteo?45+random()*35:70+random()*80}
  const ok=meteo&&!MI.on&&(dom||Zc!=4);plu+=((ok?1:0)-plu)*min(1,dt*.7)}
 const cA=new T.Color(),NB=new T.Color('#1c2550');
-/* style d'essai : ?style=2 l'active sur l'appareil, ?style=1 revient au rendu habituel. Seul l'affichage change, jamais la partie.
+/* nouveau rendu, pour tous depuis la v21 : ?style=1 garde l'ancien sur l'appareil, ?style=2 revient au nouveau. Seul l'affichage change, jamais la partie.
    Lumière : moins d'ambiante, soleil plus chaud et plus fort, côté ombre bleuté. Posé juste autour du rendu puis rendu tel quel, pour ne pas dérégler le jour et la nuit */
-const STY2=(()=>{try{const q=new URLSearchParams(location.search).get('style');if(q=='1'||q=='2')localStorage.setItem('epivale-style',q);return localStorage.getItem('epivale-style')=='2'}catch(e){return false}})();
+const STY2=(()=>{try{const q=new URLSearchParams(location.search).get('style');if(q=='1'||q=='2')localStorage.setItem('epivale-style',q);return localStorage.getItem('epivale-style')!='1'}catch(e){return true}})();
 const S2c=new T.Color(),S2h=new T.Color(),S2g=new T.Color(),S2s=new T.Color();let S2i=0,S2j=0,S2on=false;
 function styAv(){S2on=STY2&&!MI.on&&!MA.on;if(!S2on)return;S2i=hemi.intensity;S2j=sun.intensity;S2h.copy(hemi.color);S2g.copy(hemi.groundColor);S2s.copy(sun.color);hemi.intensity*=.5;sun.intensity*=1.18;hemi.color.lerp(S2c.set('#7d95ff'),.62);hemi.groundColor.lerp(S2c.set('#54458a'),.55);sun.color.lerp(S2c.set('#ffbf78'),.34)}
 function styAp(){if(!S2on)return;hemi.intensity=S2i;sun.intensity=S2j;hemi.color.copy(S2h);hemi.groundColor.copy(S2g);sun.color.copy(S2s)}
@@ -2800,7 +2800,7 @@ for(const[i,k]of Object.entries({cnI:'listeI',enI:'energieI',jeI:'d_salle',zoI:'
 
 
 barre();
-const VERSION='20';let dtL=1/60,der=0,svT=0,qT=0,qN=0,qS=0,qAv=0,qFin=0;const DPM=min(2,devicePixelRatio||1),QD=[1,.8,.65,.5];let qual='auto';try{qual=localStorage.getItem('epivale-voxel-image')||'auto'}catch(e){}
+const VERSION='21';let dtL=1/60,der=0,svT=0,qT=0,qN=0,qS=0,qAv=0,qFin=0;const DPM=min(2,devicePixelRatio||1),QD=[1,.8,.65,.5];let qual='auto';try{qual=localStorage.getItem('epivale-voxel-image')||'auto'}catch(e){}
 function regle(q){QL=q;dpr=max(1,DPM*QD[q]);taille()}
 function qualite(v){qual=v;qAv=qFin=qT=qN=qS=0;try{localStorage.setItem('epivale-voxel-image',v)}catch(e){}regle(v=='fluide'?2:0)}
 $('qual').onclick=()=>{qualite({auto:'belle',belle:'fluide',fluide:'auto'}[qual]);regl()};

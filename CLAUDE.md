@@ -56,10 +56,10 @@ Vies : `vies:2`, puis `if(!evVie())return;` à chaque mort. La suivante arrête 
 - iOS récent ne vibre que si un vrai doigt bascule un interrupteur (`.hx`). Le mode économie d'énergie peut limiter Safari à 30 images par seconde.
 - Les réglages de difficulté viennent de robots : à ajuster selon les retours.
 
-## Où on en est (v20, 23 décembre 2026)
+## Où on en est (v21, 23 décembre 2026)
 
 Fait : cinq mondes, domaine, village, chapitres, mine, archipel, pêche, foire, Noël, onze mini-jeux, poule d'or et colis, deux vies dans le jeu de plateforme et dans la luge. Pommes (`JEUX[6]`) adoucies en v19 : glisser relatif, panier plus large, chute plus lente ; paliers inchangés, à revoir selon les retours. Essais : ils attendent la fin des transitions (le rendu logiciel du navigateur de test peut les figer plus d'une seconde).
 
-**Nouveau rendu en essai** (règle 6) : visible seulement avec `?style=2` (gardé sur l'appareil dans `epivale-style`, `?style=1` pour revenir), `STY2` dans `23`. Étape 1 faite en v20 : lumière (ambiante plus faible, soleil chaud, côté ombre bleuté, bords plus sombres), posée autour de `ren.render` par `styAv`/`styAp` sans toucher aux réglages du jour et de la nuit ; hors mine et maison, pas encore dans les mini-jeux. Étapes suivantes, une à la fois, selon les retours : ombres douces dans les coins et sous les objets, halo autour des sources de lumière, moins de détails (blé plus gros et moins dense). Quand le rendu plaît, il devient celui de tout le monde.
+**Nouveau rendu** (règle 6), validé et pour tous depuis la v21 : `STY2` dans `23`, `?style=1` garde l'ancien sur l'appareil (`epivale-style`), `?style=2` revient au nouveau. Étape 1 faite : lumière (ambiante plus faible, soleil chaud, côté ombre bleuté, bords plus sombres), posée autour de `ren.render` par `styAv`/`styAp` sans toucher aux réglages du jour et de la nuit ; hors mine et maison, pas encore dans les mini-jeux. Le propriétaire joue par l'icône : une adresse d'essai ne lui sert pas, préférer un interrupteur dans le menu pour les essais suivants. Étapes suivantes, une à la fois : ombres douces dans les coins et sous les objets, halo autour des sources de lumière, moins de détails (blé plus gros et moins dense).
 
 Ensuite, selon les retours : difficulté des mini-jeux, camions, outils et rochers de cristal à resculpter, chargement plus rapide, décors des autres fêtes, passage par Capacitor pour les magasins (demande un Mac et des comptes développeur).
