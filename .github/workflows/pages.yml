@@ -22,5 +22,6 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: www
+      - run: sleep 8 # laisse à GitHub le temps d'enregistrer le paquet
       - id: d
         uses: actions/deploy-pages@v4

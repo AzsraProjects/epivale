@@ -1,6 +1,6 @@
 // Le jeu marche hors ligne. En ligne, la page est toujours relue pour avoir la dernière version.
 // Ce fichier ne touche jamais aux sauvegardes (elles sont dans localStorage).
-const CACHE = 'epivale-v19';
+const CACHE = 'epivale-v20';
 const FICHIERS = ['./', 'three.min.js', 'logo.webp', 'lilita-one.woff2', 'manifest.webmanifest', 'icones/icone-180.png', 'icones/icone-192.png', 'icones/icone-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FICHIERS)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys()
