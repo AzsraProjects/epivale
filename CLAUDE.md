@@ -28,7 +28,7 @@ En ligne : https://azsraprojects.github.io/epivale/ (et `/voxel/`, même jeu, po
 3. **60 images par seconde au minimum**, partout.
 4. Pas de tutoriel ni de consigne écrite : on découvre, comme dans Minecraft, mais ça doit être intuitif.
 5. Pas de remise à zéro (prestige). Progression longue et difficile, chaque monde nettement plus cher que le précédent. Pas de nombres énormes.
-6. Style Minecraft Dungeons : cubes adoucis, mignon, couleurs acidulées, belles lumières. Écran épuré : le plaisir est de regarder sa petite usine tourner.
+6. Style Minecraft Dungeons : cubes adoucis, mignon, couleurs acidulées, belles lumières. Écran épuré : le plaisir est de regarder sa petite usine tourner. Direction (décembre 2026) : la beauté vient de la lumière et de l'ambiance (contraste, ombres colorées, sources qui brillent), pas du détail. Le rendu actuel est trop « lisse », basique : plus de profondeur, mais peu d'effets, et plutôt moins de détails qu'aujourd'hui.
 7. Achat en gardant le doigt appuyé 1,5 s, jamais sur une simple tape. Glisser fait défiler.
 8. Coût zéro pour l'instant : pas de serveur ni de service payant.
 
@@ -56,10 +56,10 @@ Vies : `vies:2`, puis `if(!evVie())return;` à chaque mort. La suivante arrête 
 - iOS récent ne vibre que si un vrai doigt bascule un interrupteur (`.hx`). Le mode économie d'énergie peut limiter Safari à 30 images par seconde.
 - Les réglages de difficulté viennent de robots : à ajuster selon les retours.
 
-## Où on en est (v19, 23 décembre 2026)
+## Où on en est (v20, 23 décembre 2026)
 
 Fait : cinq mondes, domaine, village, chapitres, mine, archipel, pêche, foire, Noël, onze mini-jeux, poule d'or et colis, deux vies dans le jeu de plateforme et dans la luge. Pommes (`JEUX[6]`) adoucies en v19 : glisser relatif, panier plus large, chute plus lente ; paliers inchangés, à revoir selon les retours. Essais : ils attendent la fin des transitions (le rendu logiciel du navigateur de test peut les figer plus d'une seconde).
 
-Idée en discussion : un style graphique en gros cubes visibles (relief en paliers, ombre douce dans les coins, vue de biais fixe), à essayer sur une scène à part avant de toucher au jeu.
+**Nouveau rendu en essai** (règle 6) : visible seulement avec `?style=2` (gardé sur l'appareil dans `epivale-style`, `?style=1` pour revenir), `STY2` dans `23`. Étape 1 faite en v20 : lumière (ambiante plus faible, soleil chaud, côté ombre bleuté, bords plus sombres), posée autour de `ren.render` par `styAv`/`styAp` sans toucher aux réglages du jour et de la nuit ; hors mine et maison, pas encore dans les mini-jeux. Étapes suivantes, une à la fois, selon les retours : ombres douces dans les coins et sous les objets, halo autour des sources de lumière, moins de détails (blé plus gros et moins dense). Quand le rendu plaît, il devient celui de tout le monde.
 
 Ensuite, selon les retours : difficulté des mini-jeux, camions, outils et rochers de cristal à resculpter, chargement plus rapide, décors des autres fêtes, passage par Capacitor pour les magasins (demande un Mac et des comptes développeur).

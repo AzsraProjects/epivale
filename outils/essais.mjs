@@ -49,6 +49,14 @@ console.log('Mondes');
   for (let z = 0; z < 5; z++) dit('monde ' + z, await g.evaluate(z => { jeu.voyage(z, 1); const P = jeu.PL.filter(a => !a.off); for (let i = 0; i < 1500; i++) { const q = P[(i >> 4) * 7 % P.length]; jeu.J.x += (q.x - jeu.J.x) * .1; jeu.J.z += (q.z - jeu.J.z) * .1; jeu.etape(1 / 30); } jeu.dessin(.03); return jeu.Z == z && isFinite(jeu.J.arg); }, z));
   await g.context().close();
 }
+console.log('Style d\'essai');
+{
+  const g = await page(); await g.goto(U + '?style=2'); await g.waitForTimeout(900); await g.evaluate(() => document.querySelector('#go').click()); await g.waitForTimeout(400); await g.evaluate(avance);
+  const r = await g.evaluate(() => { for (let i = 0; i < 30; i++) jeu.etape(1 / 30); jeu.dessin(1 / 30); const av = JSON.stringify(jeu.lumieres()); for (let i = 0; i < 20; i++) jeu.dessin(1 / 30); return [jeu.STY2, av == JSON.stringify(jeu.lumieres()), localStorage.getItem('epivale-style')].join(); });
+  dit('style 2 : actif, lumières du jour intactes après le rendu', r == 'true,true,2', r);
+  await g.goto(U + '?style=1'); await g.waitForTimeout(900); dit('style 1 : retour au rendu habituel', await g.evaluate(() => !jeu.STY2));
+  await g.context().close();
+}
 console.log('Menus au doigt');
 for (const [w, h] of [[852, 393], [667, 375]]) {
   const g = await page(w, h); await pret(g, 1); await g.evaluate(() => { for (let i = 0; i < 30; i++) jeu.etape(1 / 30); jeu.dessin(.1); document.querySelector('#rw').classList.remove('on'); document.querySelector('#amB').hidden = false; });

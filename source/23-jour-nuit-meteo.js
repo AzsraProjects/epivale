@@ -8,6 +8,12 @@ function temps(dt){const v=DO.h>=20.5||DO.h<6?1.5:.9;DO.h+=dt*24/JOURNEE*v;if(DO
  if((metT-=dt)<=0){meteo=meteo?0:random()<.42?1:0;metT=meteo?45+random()*35:70+random()*80}
  const ok=meteo&&!MI.on&&(dom||Zc!=4);plu+=((ok?1:0)-plu)*min(1,dt*.7)}
 const cA=new T.Color(),NB=new T.Color('#1c2550');
+/* style d'essai : ?style=2 l'active sur l'appareil, ?style=1 revient au rendu habituel. Seul l'affichage change, jamais la partie.
+   Lumière : moins d'ambiante, soleil plus chaud et plus fort, côté ombre bleuté. Posé juste autour du rendu puis rendu tel quel, pour ne pas dérégler le jour et la nuit */
+const STY2=(()=>{try{const q=new URLSearchParams(location.search).get('style');if(q=='1'||q=='2')localStorage.setItem('epivale-style',q);return localStorage.getItem('epivale-style')=='2'}catch(e){return false}})();
+const S2c=new T.Color(),S2h=new T.Color(),S2g=new T.Color(),S2s=new T.Color();let S2i=0,S2j=0,S2on=false;
+function styAv(){S2on=STY2&&!MI.on&&!MA.on;if(!S2on)return;S2i=hemi.intensity;S2j=sun.intensity;S2h.copy(hemi.color);S2g.copy(hemi.groundColor);S2s.copy(sun.color);hemi.intensity*=.5;sun.intensity*=1.18;hemi.color.lerp(S2c.set('#7d95ff'),.62);hemi.groundColor.lerp(S2c.set('#54458a'),.55);sun.color.lerp(S2c.set('#ffbf78'),.34)}
+function styAp(){if(!S2on)return;hemi.intensity=S2i;sun.intensity=S2j;hemi.color.copy(S2h);hemi.groundColor.copy(S2g);sun.color.copy(S2s)}
 function ciel(){if(!BS)return;if(MA.on)return cielMA();if(MI.on){sun.intensity=.06;sun.color.set('#a99cff');hemi.intensity=.3;hemi.color.set('#8f86d8');sc.fog.color.set('#0b0811');sc.background.set('#0b0811');hM.color.set(['#5a4638','#474e60','#4b3c66','#5c302d'][MI.b]);return}
  if(amb)return cielA();const n=nuit,r=plu;sun.color.copy(BS.s).lerp(cA.set('#ff8a3c'),min(1,cre)*.68).lerp(cA.set('#7f9dff'),n*.9);sun.intensity=BS.si*(1.3-.95*n)*(1-.45*r);hemi.color.set('#dbe3ff').lerp(cA.set('#6f86f2'),n).lerp(cA.set('#c9d6e6'),r*.5*(1-n));hemi.intensity=BS.hi*(.8-.2*n)*(1+.12*r);
  sc.fog.color.copy(BS.f).lerp(NB,n*.85).lerp(cA.set('#9fb3c4'),r*.3*(1-n));sc.background.copy(sc.fog.color);hM.color.copy(BS.g)}
