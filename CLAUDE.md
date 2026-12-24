@@ -58,7 +58,7 @@ Vies : `vies:2`, puis `if(!evVie())return;` à chaque mort. La suivante arrête 
 - iOS récent ne vibre que si un vrai doigt bascule un interrupteur (`.hx`). Le mode économie d'énergie peut limiter Safari à 30 images par seconde.
 - Les réglages de difficulté viennent de robots : à ajuster selon les retours.
 
-## Où on en est (v28, 24 décembre 2026)
+## Où on en est (v29, 24 décembre 2026)
 
 Fait : cinq mondes, domaine, village, chapitres, mine, archipel, pêche, foire, Noël, onze mini-jeux, poule d'or et colis, deux vies dans le jeu de plateforme et dans la luge. Pommes (`JEUX[6]`) adoucies en v19. Nouvelle lumière pour tous depuis la v21 (`STY2`, `?style=1` pour l'ancienne).
 
@@ -77,6 +77,8 @@ v28 : le domaine devient le centre du jeu (conception validée par le propriéta
 - **Halle du marché** (catalogue, niveau 4, `c.dn`) : vend toute seule le surplus du cellier au-delà de la moitié, jamais ce que demande le projet ; cœurs au bocal (+200 de plafond), double avec Margot.
 - **Diligence et régisseur** (onglet Fermes) : ouvre les coffres de toutes les fermes ; le régisseur (`DO.rg`, éteint par défaut) dépense la moitié du coffre d'une ferme en améliorations, la moins chère d'abord (jamais porte, statue ni bottes), en prêtant `L` et `Z` de la ferme le temps du calcul. Il ne met pas à jour le revenu moyen de la ferme : il monte quand on y rejoue.
 - Reste à faire : régler les quantités des projets avec le robot joueur (cibles du document : niveau 5 vers 8 h de jeu, niveau 10 vers 80 à 100 h), vérifier les 60 images par seconde avec 220 objets, titre « Gardien d'Epivale » pour la tenue, statistiques du domaine dans le carnet, habitants au-delà de 12.
+
+v29 : une statue achetée ne cachait plus la route vers le monde suivant (les niveaux 2 et 3 de la statue, moins chers, passaient avant elle comme chantier) : ils sont maintenant dans l'onglet Vente du carnet (`estCh`). Hors de sa vue, une ferme tourne à 35 % de son rythme de jeu (`SANS`, 20 ; avant 100 % avec la comptable) : une nuit rapportait 45 millions au monde 2.
 
 v22 :
 - Ombres douces en essai : interrupteur « Ombres douces » du menu (`OMB`, clé `epivale-voxel-1-omb`, éteint par défaut, recharge le jeu). Filtrage PCF, rayon 3 pour le décor, 2 pour ce qui bouge. À rendre par défaut si le propriétaire valide et si les 60 images par seconde tiennent sur téléphone.

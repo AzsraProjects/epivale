@@ -1421,7 +1421,8 @@ const ouverte=z=>!z||(z-1==Zc?L.region:ZS[z-1]&&ZS[z-1].L.region)>0;
 let zp=null;
 /* ---- chaque monde travaille pour de vrai quand tu n'y es pas, et remplit son coffre ----
    pw : puissance mesurée sur place (argent par seconde) ; co : coffre ; ct : temps accumulé */
-const pui=o=>max(0,o.pw??o.moy??0),debit=o=>pui(o)*(o.L.compta?1:.3)*(o.am?arch(ZS.indexOf(o))/o.am:1),dureeC=o=>(3600*(2+(o.L.cariste||0))+60*min(180,confort()))*(DO.dn>=10?2:1),capC0=o=>debit(o)*dureeC(o),absent=z=>z!=Zc||dom;
+// sans toi, une ferme tourne au tiers de ce qu'elle fait quand tu y joues (v29 : une nuit donnait des heures de jeu)
+const SANS=.35,pui=o=>max(0,o.pw??o.moy??0),debit=o=>pui(o)*(o.L.compta?SANS:.1)*(o.am?arch(ZS.indexOf(o))/o.am:1),dureeC=o=>(3600*(2+(o.L.cariste||0))+60*min(180,confort()))*(DO.dn>=10?2:1),capC0=o=>debit(o)*dureeC(o),absent=z=>z!=Zc||dom;
 function caisses(dt){ZS.forEach((o,z)=>{if(!o||!absent(z))return;const m=capC0(o);if((o.co||0)<m){o.co=min(m,(o.co||0)+debit(o)*dt);o.ct=min(dureeC(o),(o.ct||0)+dt)}})}
 const duree=s=>s<90?floor(max(1,s))+' s':s<5400?floor(s/60)+' min':floor(s/3600)+' h '+String(floor(s%3600/60)).padStart(2,'0');
 function ouvreCoffre(z){const o=ZS[z];if(!o||!(o.co>=1))return 0;const g=floor(o.co),t=o.ct||0,pl=o.co>=capC0(o)*.999;o.co=o.ct=0;J.arg+=g;return{g,t,pl}}
@@ -2605,13 +2606,13 @@ const urls={},ur=k=>urls[k]||(urls[k]=url(k));
 let pecV='',recV='';function hudPlus(){const e=$('jf');const v=!dom&&L.poules>0;if(v){$('jfB').style.width=(FV.t>0?FV.t/FDUR:FV.j)*100+'%';e.classList.toggle('feu',FV.t>0)}{const v=!!L.poules||!!DO.vu;$('cnB').hidden=!v;if(v)badge('cnN',nPrendre())}if(!dom||!PE.on){const p=PE.pres&&!PE.on&&!pause?'on':'';if(p!=pecV){pecV=p;$('pecB').className=p}}else if(pecV){pecV='';$('pecB').className=''}{const v=dom&&!MI.on&&!IL.on&&!B.on&&!pause&&!PE.on&&hypot(J.x-POSA()[0],J.z-POSA()[1])<2?'on':'';if(v!=arcV){$('arcB').className=arcV=v;$('arcB').lastChild.textContent=!arcOK()?'Embarcadère':DO.ar.en&&DO.ar.en.e==1?'S’envoler':'Archipel'}}{const v=dom&&!MI.on&&!IL.on&&!B.on&&!pause&&!PE.on&&!PE.pres&&hypot(J.x-POSR()[0],J.z-POSR()[1])<2.5?'on':'';if(v!=recV)$('recB').className=recV=v}if(arcOK()&&!DO.ar.an&&F.recolte){DO.ar.an=1;annonce('ballonI','Un ballon est arrivé au domaine','')}if(annT>0&&(annT-=.12)<=0)suiteAnn()}
 $('pecB').onclick=()=>{$('pecB').className=pecV='';pecher()};$('peX').onclick=stopPeche;
 /* ========== USINE ÉPURÉE : achats, panneau, tempo, contemplation ========== */
-const CHANT=['poules','quai','four','pause','arbre','vaches','patis','statue','region'],ONGA=[['eq','Équipe',['moiss','porteur','compta','cariste','equipe']],['ma','Machines',['upPoules','tapOeuf','upFour','tapTarte','upVaches','tapLait','upPatis','tapGateau','pause']],['ve','Vente',['pub','caisse','engrais']],['mo','Moi',['outil','sac','bottes']]];
-const reste1=a=>ceil(cout(a)-a.paye),estCh=a=>CHANT.includes(a.id)&&!(a.id=='pause'&&L.pause>0),dispA=l=>l.map(k=>PADS[k]).filter(a=>a.dispo&&cout(a)!=null&&!estCh(a)&&!a.att);
+const CHANT=['poules','quai','four','pause','arbre','vaches','patis','statue','region'],ONGA=[['eq','Équipe',['moiss','porteur','compta','cariste','equipe']],['ma','Machines',['upPoules','tapOeuf','upFour','tapTarte','upVaches','tapLait','upPatis','tapGateau','pause']],['ve','Vente',['pub','caisse','engrais','statue']],['mo','Moi',['outil','sac','bottes']]];
+const reste1=a=>ceil(cout(a)-a.paye),estCh=a=>CHANT.includes(a.id)&&!(a.id=='pause'&&L.pause>0)&&!(a.id=='statue'&&L.statue>0),dispA=l=>l.map(k=>PADS[k]).filter(a=>a.dispo&&cout(a)!=null&&!estCh(a)&&!a.att);
 let AMo=0,amO='eq',amT=0,amK='',amF='';
 // une seule construction proposée à la fois : la moins chère
 function chantierF(){let b=null;for(const k of CHANT){const a=PADS[k];if(a.dispo&&!a.att&&cout(a)!=null&&estCh(a)&&(!b||reste1(a)<reste1(b)))b=a}return b}
 const batP=k=>{const P=PLANQ[Zc];return P?P.bat[k]:POSB[k]},SUR={upPoules:'poules',tapOeuf:'poules',upFour:'four',tapTarte:'four',upVaches:'vaches',tapLait:'vaches',upPatis:'patis',tapGateau:'patis'};
-function ciblP(a){if(estCh(a))return[a.x,a.z];const b=SUR[a.id];if(b){const q=batP(b);return[q[0]+sin(q[2]||0)*2,q[1]+cos(q[2]||0)*2]}const e=EQ.filter(e=>a.id=='equipe'||e.t==a.id);if(e.length){const q=e[floor(random()*e.length)];return[q.x,q.z]}return a.id=='compta'?[-6.8,.6]:a.id=='caisse'||a.id=='pub'?[0,4.2]:[J.x,J.z]}
+function ciblP(a){if(estCh(a)||a.id=='statue')return[a.x,a.z];const b=SUR[a.id];if(b){const q=batP(b);return[q[0]+sin(q[2]||0)*2,q[1]+cos(q[2]||0)*2]}const e=EQ.filter(e=>a.id=='equipe'||e.t==a.id);if(e.length){const q=e[floor(random()*e.length)];return[q.x,q.z]}return a.id=='compta'?[-6.8,.6]:a.id=='caisse'||a.id=='pub'?[0,4.2]:[J.x,J.z]}
 let puT=0;
 function achatP(a){if(a.att||cout(a)==null)return false;const r=reste1(a);if(J.arg<r){bip(170,.15,'square',.04);return false}J.arg-=r;a.paye=cout(a);const[x,z]=ciblP(a),soi=hypot(x-J.x,z-J.z)<.6,lo=hypot(x-CP.x,z-CP.z)<16;
  a.att=1;const n=lo?12:5;for(let i=0;i<n;i++)vole('cash',J.x+(random()-.5)*.6,1.6,J.z+(random()-.5)*.6,soi?J.x:x+(random()-.5)*1.4,soi?2.6:.5,soi?J.z:z+(random()-.5)*1.4,null,.28+i*.03);for(let i=0;i<8;i++)bip([392,440,523,587,659,784,880,1047][i],.07,'triangle',.05,i*.045);
@@ -3062,7 +3063,7 @@ for(const[i,k]of Object.entries({cnI:'listeI',enI:'energieI',jeI:'d_salle',zoI:'
 
 
 barre();
-const VERSION='28';let dtL=1/60,der=0,svT=0,qT=0,qN=0,qS=0,qAv=0,qFin=0;const DPM=min(2,devicePixelRatio||1),QD=[1,.8,.65,.5];let qual='auto';try{qual=localStorage.getItem('epivale-voxel-image')||'auto'}catch(e){}
+const VERSION='29';let dtL=1/60,der=0,svT=0,qT=0,qN=0,qS=0,qAv=0,qFin=0;const DPM=min(2,devicePixelRatio||1),QD=[1,.8,.65,.5];let qual='auto';try{qual=localStorage.getItem('epivale-voxel-image')||'auto'}catch(e){}
 function regle(q){QL=q;dpr=max(1,DPM*QD[q]);taille()}
 function qualite(v){qual=v;qAv=qFin=qT=qN=qS=0;try{localStorage.setItem('epivale-voxel-image',v)}catch(e){}regle(v=='fluide'?2:0)}
 $('qual').onclick=()=>{qualite({auto:'belle',belle:'fluide',fluide:'auto'}[qual]);regl()};

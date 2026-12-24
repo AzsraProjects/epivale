@@ -77,6 +77,10 @@ console.log('Progression');
   dit('domaine ouvert dès deux mondes et un quai', d == 'true,false', d);
   const p = await g.evaluate(() => { const k = jeu.ZN[jeu.Z].it[0], s = jeu.L.statue; jeu.L.statue = 1; const a = jeu.prix(k); jeu.L.statue = 3; const b = jeu.prix(k); jeu.L.statue = s; return Math.round(b / a * 10) / 10; });
   dit('statue niveau 3 : ventes doublées', p == 2, p);
+  const st = await g.evaluate(() => { const L = jeu.L, s = { ...L }; Object.assign(L, { poules: 1, quai: 1, four: 1, pause: 1, arbre: 1, vaches: 1, patis: 1, statue: 1, region: 0 }); jeu.maj(); const c = jeu.chantierF(), v = jeu.dispA(['statue']).length; for (const k in s) L[k] = s[k]; jeu.maj(); return (c && c.id) + ',' + v; });
+  dit('statue achetée : la route reste proposée, les niveaux de statue passent dans les ventes', st == 'region,1', st);
+  const sv = await g.evaluate(() => jeu.debit({ L: { compta: 1 }, pw: 100 }));
+  dit('sans toi, une ferme tourne au tiers', Math.round(sv) == 35, sv);
   await g.context().close();
 }
 console.log('Rendu');
