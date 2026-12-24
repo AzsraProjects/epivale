@@ -98,7 +98,7 @@ for(const[i,k]of Object.entries({cnI:'listeI',enI:'energieI',jeI:'d_salle',zoI:'
 
 
 barre();
-const VERSION='25';let dtL=1/60,der=0,svT=0,qT=0,qN=0,qS=0,qAv=0,qFin=0;const DPM=min(2,devicePixelRatio||1),QD=[1,.8,.65,.5];let qual='auto';try{qual=localStorage.getItem('epivale-voxel-image')||'auto'}catch(e){}
+const VERSION='26';let dtL=1/60,der=0,svT=0,qT=0,qN=0,qS=0,qAv=0,qFin=0;const DPM=min(2,devicePixelRatio||1),QD=[1,.8,.65,.5];let qual='auto';try{qual=localStorage.getItem('epivale-voxel-image')||'auto'}catch(e){}
 function regle(q){QL=q;dpr=max(1,DPM*QD[q]);taille()}
 function qualite(v){qual=v;qAv=qFin=qT=qN=qS=0;try{localStorage.setItem('epivale-voxel-image',v)}catch(e){}regle(v=='fluide'?2:0)}
 $('qual').onclick=()=>{qualite({auto:'belle',belle:'fluide',fluide:'auto'}[qual]);regl()};
