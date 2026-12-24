@@ -95,6 +95,11 @@ console.log('Rendu');
   const ap = await o.evaluate(() => [jeu.OMB, Math.round(jeu.J.arg) >= 777777]); await o.evaluate(() => { for (let i = 0; i < 10; i++) jeu.dessin(1 / 30); });
   dit('ombres douces : l\'interrupteur au doigt, la partie reste', av === false && ap.join() == 'true,true', [av, ...ap]);
   await o.context().close();
+  // brume : après la maison, le domaine et le mode construction restent nets
+  const m = await page(); await pret(m, 1);
+  const br = await m.evaluate(() => { jeu.voyage('dom', 1); for (let i = 0; i < 60; i++) jeu.etape(1 / 30); jeu.entreMA(true); for (let i = 0; i < 30; i++) { jeu.etape(1 / 30); jeu.dessin(1 / 30); } jeu.sortMA(true); jeu.B.on = true; jeu.B.cx = jeu.J.x; jeu.B.cz = jeu.J.z; for (let i = 0; i < 60; i++) { jeu.etape(1 / 30); jeu.dessin(1 / 30); } const b = jeu.brume(); jeu.B.on = false; return b; });
+  dit('brume : nette au domaine après la maison, en construction', br[0] > br[2] + 10, br);
+  await m.context().close();
 }
 console.log('Menus au doigt');
 for (const [w, h] of [[852, 393], [667, 375]]) {
