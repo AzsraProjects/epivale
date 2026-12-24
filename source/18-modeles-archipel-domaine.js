@@ -108,7 +108,7 @@ Object.assign(HT,{bois:.17,pierre:.21});
 reg('arbreR',mg(feuillu('#3f8f3a','#5fae45',.82)),46);reg('rocR',mg([p(ico,'#98928b',0,.45,0,1.5,1.15,1.3),p(ico,'#b5afa7',-.35,.75,.2,.85,.7,.8),p(ico,'#847e78',.5,.25,.35,.7,.55,.7)]),36);
 reg('copeau',mg([p(box,'#d9a066',0,0,0,.16,.04,.08)]),90,false);reg('gravier',mg([p(ico,'#a9a39b',0,0,0,.12)]),90,false);
 reg('piece',mg([p(cyl,'#ffc52e',0,0,0,.5,.1,.5,PI/2),p(cyl,'#ffe27a',0,0,0,.34,.12,.34,PI/2)]),40);
-reg('papi',mg([p(box,'#ff8fc0',.1,0,0,.18,.01,.2),p(box,'#ffd84a',-.1,0,0,.18,.01,.2)]),24,false);
+
 
 /* ---- mine, nuit, habitants : modèles ---- */
 function regB(k,geo,n,o){const m=new T.InstancedMesh(geo,new T.MeshBasicMaterial({fog:false,...o}),n);m.count=0;m.cap=n;m.frustumCulled=false;m.renderOrder=3;sc.add(m);I[k]=m}

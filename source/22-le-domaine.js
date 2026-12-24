@@ -110,7 +110,7 @@ function dessinDom(dt){if(MI.on)return dessinMine();if(IL.on)return dessinIle(dt
  for(const b of BA){const cp=b.sw>0&&b.vit<.05&&!b.n;dessine('porteur',b,cp?'coupe':b.n?'porte':'libre');if(cp)mainOutil((b.k=='bois'?'hache':'pioche')+min(4,DO.pi),b);for(let i=0;i<min(b.n,14);i++)put(b.k,b.x+sin(b.ry)*.52,.72+i*HT[b.k],b.z+cos(b.ry)*.52,b.ry)}
  {const[x,z]=POSD();for(const[j,k]of MT.entries()){const n=min(60,ceil(DO.res[k]/4));for(let i=0;i<n;i++)put(k,x+(j?.8:-.8)+(i%2-.5)*.6,.15+floor(i/6)*HT[k],z+(floor(i%6/2)-1)*.5)}}
  for(const o of DO.it){if(o.m.ailes){const a=o.m.ailes,q=o.m.mv;if(q=='z')a.rotation.z=t0*.9;else if(q=='y'){a.rotation.y=t0*.5;a.position.y=sin(t0*2)*.05}else{a.position.set(sin(t0*.35)*.5,1.1+sin(t0*.6)*.8,cos(t0*.28)*.5);a.rotation.y=t0*.12}}if(o.pop){o.pop=min(1,o.pop+dt*2.4);const q=o.pop,e=1+2.7*(q-1)**3+1.7*(q-1)**2;o.m.scale.set(1,max(.01,e),1);if(q>=1)o.pop=0}}
- if(nuit<.4&&plu<.4)for(let i=0;i<14;i++){const a=i*2.4+t0*.35;put('papi',CP.x+sin(a)*(3+i%5*1.6),1.1+sin(t0*2+i)*.4,CP.z+cos(a*.8)*(3+i%4*1.7),a+PI/2,.8+abs(sin(t0*9+i))*.4,0,sin(t0*12+i)*.8)}}
+}
 /* guide du domaine */
 const utile=k=>min(J.bag[k]||0,max(0,ceil(DO.cmd.reduce((a,c)=>a+(c.k==k?c.n-c.f:0),0)+manque(k)+max(0,floor(capC()-(DO.ce[k]||0))))));
 function butDom(){if(MI.on)return butMine();if(IL.on)return butIle();if(B.on)return{};const l=chant();if(l.length){const proche=(f)=>l.filter(f).sort((a,b)=>hypot(a.x-J.x,a.z-J.z)-hypot(b.x-J.x,b.z-J.z))[0],o=proche(o=>MT.some(k=>o.b[k]>0&&DO.sac[k]>0));
