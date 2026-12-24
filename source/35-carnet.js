@@ -58,6 +58,7 @@ const TNQ=[
  ['#fiP',()=>{const a=chantierF();return a&&{a,ok:()=>cout(a)!=null&&J.arg>=reste1(a),ic:'cash',fait(){J.arg-=reste1(a);a.paye=cout(a);achete(a)}}}],
  ['#mmL [data-m]',b=>({ok:()=>!b.disabled,ic:MEUM[b.dataset.m].co?'coeur':'etoileI',fait(){ajouteM(b.dataset.m)}})],
  ['#shop [data-u]',b=>({ok:()=>!b.disabled,ic:'coeur',fait(){acheteU(b.dataset.u)}})],
+ ['#gdL [data-g]',b=>({ok:()=>!b.disabled,ic:b.dataset.g=='up'?'etoileI':'bois',fait(){if(b.dataset.g=='up')monteDom();else apporteGd(b)}})],
  ['#fo [data-f=ach]',b=>({ok:()=>!b.disabled,ic:'etoileI',fait(){achE(b)}})],
  ['#fo [data-f=deb]',b=>({ok:()=>!b.disabled,ic:'coeur',fait(){debloque(b.dataset.k)}})],
  ['#fo [data-f=rec]',b=>({ok:()=>!b.disabled,ic:'etoileI',fait(){rechE(b)}})]];

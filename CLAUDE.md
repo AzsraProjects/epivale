@@ -58,13 +58,25 @@ Vies : `vies:2`, puis `if(!evVie())return;` à chaque mort. La suivante arrête 
 - iOS récent ne vibre que si un vrai doigt bascule un interrupteur (`.hx`). Le mode économie d'énergie peut limiter Safari à 30 images par seconde.
 - Les réglages de difficulté viennent de robots : à ajuster selon les retours.
 
-## Où on en est (v22, 24 décembre 2026)
+## Où on en est (v28, 24 décembre 2026)
 
 Fait : cinq mondes, domaine, village, chapitres, mine, archipel, pêche, foire, Noël, onze mini-jeux, poule d'or et colis, deux vies dans le jeu de plateforme et dans la luge. Pommes (`JEUX[6]`) adoucies en v19. Nouvelle lumière pour tous depuis la v21 (`STY2`, `?style=1` pour l'ancienne).
 
 v23 : la brume serrée de la maison restait au domaine (laiteux en construction) ; la brume suit la caméra partout hors mine, maison et île.
 
 v24 : musique de Noël (`24b-musique-de-noel.js`, objet `ZIK`, appelé par `airNoel`) : six morceaux complets en Web Audio, programmés sur l'horloge audio, ordre mélangé, 20 à 60 s de silence entre deux, 14 voix au plus, fondu si `airNoel` n'est plus appelée (musique coupée, mine). Validée à l'oreille par le propriétaire. `node outils/ecoute.mjs` refait la page d'écoute `ecoute-musique.html` (hors dépôt). L'assemblage accepte les noms `24b-`.
+
+v25 à v27 : plus de papillons qui suivent le joueur au domaine ; traces de pas dans la neige en empreintes douces (`regTrace`, 13) ; petites cannes à sucre entières (épaisseur minimale, sinon le sculpteur ne gardait que la crosse).
+
+v28 : le domaine devient le centre du jeu (conception validée par le propriétaire : document « Epivale : conception du domaine »). Tout est dans `25b-le-gardien.js` :
+- **Niveau du domaine** `DO.dn` (1 à 10, table `DN`) : habitants, charme, parfois une chose à faire ailleurs (commandes encaissées, étage de mine), et un projet livré à Barnabé (`DO.dp`, bouton « Apporter » à l'appui long, prend dans le sac, le dépôt, le cellier, les minerais et les raretés). « Monter au niveau N » à l'appui long, puis `fete()`. Il remplace le niveau du village `NV` (gardé en lecture pour la conversion et `mineOK`) et la ligne « Agrandir le terrain » de l'atelier.
+- Déblocages : métiers au travail (2), mine (3), halle du marché et 4e commande (4), diligence (5), archipel (6), régisseur (8), coffres sans fond (10, `dureeC` x2). Terrain selon le niveau : `TI()` remplace `DO.lvl` partout (`TAILLE` a une 5e taille, 29), plafond d'objets 220. Plafond d'habitants `capH()`. Portes des mondes −3 % par niveau (`remP()` dans `cout`).
+- **Barnabé** (`GD`, figurine `bn`) à droite de l'arche : bouton « Parler » à moins de 2,2 m, quatre bulles à la première rencontre (`DO.gd`), puis le panneau `#gd` (onglets Niveau et Fermes). « ! » doré quand il y a du nouveau. Le panneau de l'arche porte le nom du niveau (`panneauA`), fanions, lanternes, fleurs, or.
+- **Conversion** (`convDom`, au chargement et à l'entrée du domaine, une fois) : niveau de départ généreux plafonné à 7, terrain jamais réduit, tailles déjà payées rendues en cœurs (`DO.lr`).
+- **Métiers** (`auT`, cache d'une seconde, remis à zéro par `charme()`) : un habitant nourri avec son lieu de travail (`LIEU`) a son effet x1,5 ; Gaspard et Odette remplissent le dépôt, Jules rapporte du minerai, Marius nourrit avec le blé, Colette fait des repas pour deux, Firmin paie les commandes au stand et en ajoute une, Basile fait venir un visiteur de plus, Achille rend les minerais de l'atelier 25 % moins chers. La production passe par `ouvrage`, appelé par `charrettes` : en direct comme en absence.
+- **Halle du marché** (catalogue, niveau 4, `c.dn`) : vend toute seule le surplus du cellier au-delà de la moitié, jamais ce que demande le projet ; cœurs au bocal (+200 de plafond), double avec Margot.
+- **Diligence et régisseur** (onglet Fermes) : ouvre les coffres de toutes les fermes ; le régisseur (`DO.rg`, éteint par défaut) dépense la moitié du coffre d'une ferme en améliorations, la moins chère d'abord (jamais porte, statue ni bottes), en prêtant `L` et `Z` de la ferme le temps du calcul. Il ne met pas à jour le revenu moyen de la ferme : il monte quand on y rejoue.
+- Reste à faire : régler les quantités des projets avec le robot joueur (cibles du document : niveau 5 vers 8 h de jeu, niveau 10 vers 80 à 100 h), vérifier les 60 images par seconde avec 220 objets, titre « Gardien d'Epivale » pour la tenue, statistiques du domaine dans le carnet, habitants au-delà de 12.
 
 v22 :
 - Ombres douces en essai : interrupteur « Ombres douces » du menu (`OMB`, clé `epivale-voxel-1-omb`, éteint par défaut, recharge le jeu). Filtrage PCF, rayon 3 pour le décor, 2 pour ce qui bouge. À rendre par défaut si le propriétaire valide et si les 60 images par seconde tiennent sur téléphone.

@@ -108,7 +108,7 @@ const ouverte=z=>!z||(z-1==Zc?L.region:ZS[z-1]&&ZS[z-1].L.region)>0;
 let zp=null;
 /* ---- chaque monde travaille pour de vrai quand tu n'y es pas, et remplit son coffre ----
    pw : puissance mesurée sur place (argent par seconde) ; co : coffre ; ct : temps accumulé */
-const pui=o=>max(0,o.pw??o.moy??0),debit=o=>pui(o)*(o.L.compta?1:.3)*(o.am?arch(ZS.indexOf(o))/o.am:1),dureeC=o=>3600*(2+(o.L.cariste||0))+60*min(180,confort()),capC0=o=>debit(o)*dureeC(o),absent=z=>z!=Zc||dom;
+const pui=o=>max(0,o.pw??o.moy??0),debit=o=>pui(o)*(o.L.compta?1:.3)*(o.am?arch(ZS.indexOf(o))/o.am:1),dureeC=o=>(3600*(2+(o.L.cariste||0))+60*min(180,confort()))*(DO.dn>=10?2:1),capC0=o=>debit(o)*dureeC(o),absent=z=>z!=Zc||dom;
 function caisses(dt){ZS.forEach((o,z)=>{if(!o||!absent(z))return;const m=capC0(o);if((o.co||0)<m){o.co=min(m,(o.co||0)+debit(o)*dt);o.ct=min(dureeC(o),(o.ct||0)+dt)}})}
 const duree=s=>s<90?floor(max(1,s))+' s':s<5400?floor(s/60)+' min':floor(s/3600)+' h '+String(floor(s%3600/60)).padStart(2,'0');
 function ouvreCoffre(z){const o=ZS[z];if(!o||!(o.co>=1))return 0;const g=floor(o.co),t=o.ct||0,pl=o.co>=capC0(o)*.999;o.co=o.ct=0;J.arg+=g;return{g,t,pl}}

@@ -146,4 +146,35 @@ console.log('Mini-jeux');
   dit('pommes : le panier suit le glissé, pas la tape', a == '0,true,true', a);
   await g.context().close();
 }
+console.log('Domaine : Barnabé et le niveau');
+{
+  // nouvelle partie : niveau 1, Barnabé à l'entrée, quatre bulles au vrai doigt puis son panneau
+  const g = await page(); await pret(g, 1);
+  const a = await g.evaluate(() => { jeu.voyage('dom', 1); for (let i = 0; i < 30; i++) jeu.etape(1 / 30); jeu.J.x = jeu.GD.x - .7; jeu.J.z = jeu.GD.z + 1; for (let i = 0; i < 10; i++) jeu.etape(1 / 30); jeu.dessin(1 / 30); return [jeu.DO.dn, jeu.GD.pres]; });
+  dit('nouvelle partie : domaine niveau 1, bouton Parler près de Barnabé', a.join() == '1,true', a);
+  for (let i = 0; i < 5; i++) { await tape(g, '#outils [data-a=gard]'); await g.evaluate(() => jeu.dessin(1 / 30)); }
+  const b1 = await g.evaluate(() => [jeu.DO.gd, document.querySelector('#gd').classList.contains('on'), document.querySelector('#gdL').textContent.includes('Projet du village')]);
+  dit('première rencontre : quatre bulles puis le panneau du domaine', b1.join() == '1,true,true', b1);
+  if (PH) await g.screenshot({ path: 'photos/barnabe.png' });
+  const m = await g.evaluate(CTRL, '#gd'); dit('panneau du domaine, mise en page', !m.length, m.slice(0, 3));
+  // apporter au doigt appuyé : le projet avance (la boucle est coupée, on fait tourner le rendu pendant l'appui)
+  await g.evaluate(() => { jeu.DO.res.bois = 50; jeu.DO.res.pierre = 50; jeu.ouvreGd(); });
+  await g.waitForTimeout(500); const q = await g.locator('#gdL [data-g=ap]').boundingBox(); await g.mouse.move(q.x + q.width / 2, q.y + q.height / 2); await g.mouse.down();
+  await g.evaluate(async () => { const t = performance.now(); while (performance.now() - t < 2800) { jeu.dessin(1 / 30); await new Promise(r => setTimeout(r, 16)); } }); await g.mouse.up();
+  const ap = await g.evaluate(() => [jeu.DO.dp.bois, jeu.DO.dp.pierre, jeu.DO.res.bois]); dit('apporter au doigt appuyé : bois et pierre livrés', ap.join() == '30,15,20', ap);
+  await g.context().close();
+  // ancienne partie : niveau donné d'après le terrain et la mine, taille payée rendue, rien ne rétrécit
+  const h = await page(); await pret(h, 1);
+  const c = await h.evaluate(() => { Object.assign(jeu.DO, { vu: 1, dn: 0, lvl: 2, mp: 1, co: 10 }); jeu.voyage('dom', 1); for (let i = 0; i < 10; i++) jeu.etape(1 / 30); return [jeu.DO.dn, jeu.TI(), jeu.DO.lr, jeu.DO.co > 10, jeu.mineOK(), jeu.gt() > 21]; });
+  dit('ancienne partie : niveau 5, terrain gardé, cœurs rendus, mine ouverte', c.join() == '5,2,2,true,true,true', c);
+  // montée de niveau : conditions remplies, projet livré, fête et terrain plus grand
+  const u = await h.evaluate(() => { const D = jeu.DO; D.dn = 6; D.lvl = 0; D.lr = 0; for (let i = 0; i < 9; i++) D.vi.push({ i, a: 0, j: 0, e: null, f: 1 }); D.mp = 10; for (const c of jeu.CAT) if (c.ch > 0) D.it.push({ t: c.id, x: -9, z: -9, r: 0 }); jeu.charme();
+    Object.assign(D.dp, { bois: 600, pierre: 500, tablette: 80, couronne: 60, 'm:or': 30 }); const t0 = jeu.TI(), p = jeu.pretG(); jeu.monteDom(); return [p, D.dn, t0, jeu.TI(), document.querySelector('#rw').classList.contains('on')]; });
+  dit('montée au niveau 7 : fête, terrain agrandi', u.join() == 'true,7,2,3,true', u);
+  // métiers, halle, portes
+  const w = await h.evaluate(() => { const D = jeu.DO; document.querySelector('#rw').classList.remove('on'); D.it = D.it.filter(o => o.t != 'halle'); jeu.charme(); D.vi.length = 0; D.vi.push({ i: 2, a: 0, j: 0, e: null, f: 1 }, { i: 11, a: 0, j: 0, e: null, f: 1 }); jeu.auT.s = null; const bo = jeu.effet('bois'), pr0 = jeu.auT('prix');
+    D.res.bois = 0; jeu.ouvrage(40); D.it.push({ t: 'halle', x: 8, z: 8, r: 0 }); jeu.charme(); D.ce.ble = 400; D.cv = 1; D.bo = 0; jeu.venteHalle(60); return [bo, D.res.bois, pr0, jeu.auT('prix'), D.bo > 0, jeu.remP() < 1]; });
+  dit('métiers au travail, halle qui vend le surplus, portes moins chères', w.join() == '1.5,4,false,true,true,true', w);
+  await h.context().close();
+}
 await b.close(); serveur.close(); console.log(rate ? `\n${rate} essai(s) raté(s) : ne pas publier` : '\nTout est bon'); process.exit(rate ? 1 : 0);

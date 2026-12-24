@@ -1,7 +1,7 @@
 /* ================================================================== */
 const L={};for(const k in PADS){L[k]=0;PADS[k].id=k;PADS[k].paye=0}
 const F={vendu:0,recolte:0,livre:0,encaisse:0,fini:0,et:0,v:{}};
-const REGC=[5e5,8e6,1.2e8,2e9],durci=c=>c<=100?c:c*min(9,(c/100)**.46);const cout=(a,n=L[a.id])=>{if(a.id=='region')return n>0?null:REGC[Zc]||null;const c=a.cout,b=c[n]??(a.inf?c.at(-1)*a.inf**(n-c.length+1):null);return b==null?null:ceil(durci(b)*(a.glob?1:Z.cm))};
+const REGC=[5e5,8e6,1.2e8,2e9],durci=c=>c<=100?c:c*min(9,(c/100)**.46);const cout=(a,n=L[a.id])=>{if(a.id=='region')return n>0||!REGC[Zc]?null:Math.round(REGC[Zc]*remP());const c=a.cout,b=c[n]??(a.inf?c.at(-1)*a.inf**(n-c.length+1):null);return b==null?null:ceil(durci(b)*(a.glob?1:Z.cm))};
 
 /* ---- moteur ---- */
 {const C=T.ShaderChunk,k1='shadowmap_pars_fragment',a1='shadow = texture2DCompare( shadowMap, shadowCoord.xy, shadowCoord.z );';C[k1]=C[k1].replace(a1,'vec2 tz = 1. / shadowMapSize, uvs = shadowCoord.xy * shadowMapSize - .5, fr = fract( uvs ), ba = ( floor( uvs ) + .5 ) * tz; shadow = mix( mix( texture2DCompare( shadowMap, ba, shadowCoord.z ), texture2DCompare( shadowMap, ba + vec2( tz.x, 0. ), shadowCoord.z ), fr.x ), mix( texture2DCompare( shadowMap, ba + vec2( 0., tz.y ), shadowCoord.z ), texture2DCompare( shadowMap, ba + tz, shadowCoord.z ), fr.x ), fr.y );')}

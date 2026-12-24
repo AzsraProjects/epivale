@@ -1,7 +1,7 @@
 /* ========== ARCHIPEL : niveau du village et portes ========== */
 const NVS=[0,5,15,35,70,120],nvP=()=>(DO.st.mi||0)+2*(DO.st.cf||0)+(DO.st.cm||0)+3*(DO.cp||0),NV=()=>{let n=0;const p=nvP();while(n<NVS.length-1&&p>=NVS[n+1])n++;return n},
  nMonde=()=>{let n=0;for(let z=0;z<5;z++)if(ouverte(z))n++;return n},
- domOK=()=>!!DO.vu||ouverte(1)&&!!((Lz(1)||{}).quai),mineOK=()=>DO.mp>0||NV()>=2,arcOK=()=>DO.ar.il.length>0||!!DO.ar.en||!!DO.ar.av||nMonde()>=5;
+ domOK=()=>!!DO.vu||ouverte(1)&&!!((Lz(1)||{}).quai),mineOK=()=>DO.mp>0||DO.dn>=3||NV()>=2,arcOK=()=>DO.dn>=6||DO.ar.il.length>0||!!DO.ar.en||!!DO.ar.av||nMonde()>=5;
 /* ========== ARCHIPEL : îles générées ========== */
 const FAMN=['La plaine','Le verger','La forêt','L’île au cacao','Le cristal','Le village'],GEN=[['Ronces','Dégage les ronces qui étouffent les sources'],['Lanternes','Allume les fanaux pour chasser la brume'],['Trésor','Cherche les coffres : ça sonne de plus en plus vite en approchant'],['Carillon','Écoute, puis marche sur les dalles dans le même ordre'],['Troupeau','Retrouve les bêtes perdues et ramène-les à l’enclos']],
  NOI=[[['Pré','m'],['Moulin','m'],['Grenier','m'],['Clairière','f'],['Colline','f']],[['Verger','m'],['Ruche','f'],['Panier','m'],['Futaie','f'],['Tonnelle','f']],[['Sapin','m'],['Banquise','f'],['Refuge','m'],['Congère','f'],['Sommet','m']],[['Plage','f'],['Palmier','m'],['Lagon','m'],['Crique','f'],['Hamac','m']],[['Jardin de quartz','m'],['Grotte','f'],['Prisme','m'],['Géode','f'],['Miroir','m']],[['Marché','m'],['Place','f'],['Kiosque','m'],['Auberge','f'],['Fontaine','f']]],

@@ -4,11 +4,11 @@ const DEBIT=[8,3,1.5,2,.8],CELL=[120,250,500,1000,2000],NOUR=new Set(['oeuf','ta
 const capC=()=>CELL[DO.cv],ZDE={};ZN.forEach((q,z)=>q.it.forEach((k,i)=>ZDE[k]=[z,i]));
 const Lz=z=>z==Zc?L:ZS[z]&&ZS[z].L,produit=k=>{const[z,i]=ZDE[k],l=ouverte(z)&&Lz(z);return!!l&&(!i||l[PRODB[i]]>0)};
 function ranger(k,n){const a=DO.ce[k]||0,m=max(0,min(n,capC()-a));DO.ce[k]=a+m;return m}
-function charrettes(dt){if(!DO.vu)return;for(let z=0;z<5;z++){const l=ouverte(z)&&Lz(z);if(!l||!l.compta)continue;ZN[z].it.forEach((k,i)=>{if(!i||l[PRODB[i]]>0)ranger(k,DEBIT[i]*(1+.25*(l.caisse||0))*dt/60)})}}
+function charrettes(dt){if(!DO.vu)return;ouvrage(dt);for(let z=0;z<5;z++){const l=ouverte(z)&&Lz(z);if(!l||!l.compta)continue;ZN[z].it.forEach((k,i)=>{if(!i||l[PRODB[i]]>0)ranger(k,DEBIT[i]*(1+.25*(l.caisse||0))*dt/60)})}}
 const aPr=m=>!m||Object.keys(m).every(k=>(DO.ce[k]||0)>=m[k]),payePr=(m,s=-1)=>{if(m)for(const k in m)DO.ce[k]=max(0,(DO.ce[k]||0)+s*m[k])},coPr=m=>m?Object.keys(m).map(k=>CX(k,m[k],DO.ce[k]||0)).join(''):'';
 /* repas de midi */
 const gout=v=>{const l=[...NOUR].filter(produit);return l.length?l[(v.i*7+3)%l.length]:'oeuf'};
-function repas(){let q=0,faim=0;for(const v of DO.vi){const g=gout(v);let k=(DO.ce[g]||0)>=3?g:[...NOUR].filter(k=>(DO.ce[k]||0)>=3).sort((a,b)=>DO.ce[b]-DO.ce[a])[0];if(k){DO.ce[k]-=3;v.f=1;const c=k==g?4:2;q+=c;if(dom&&!MI.on){const h=HAB.find(h=>h.v==v);if(h&&!h.in){for(let i=0;i<c;i++)piece(h.x,h.z);GR.push({k,x:h.x,y:2.2,z:h.z,vx:0,vy:4,vz:0,t:1,r:0});q-=c}}}else{v.f=0;faim++}}DO.bo=min(bocalM(),DO.bo+q);if(dom&&DO.vi.length&&!MI.on)flot(faim?'Certains ont encore faim':'Bon appétit !',J.x,3.2,J.z)}
+function repas(){let q=0,faim=0;const co=auT('vif')?1.5:3,pa=auT('prod');for(const v of DO.vi){const g=gout(v);let k=(DO.ce[g]||0)>=co?g:[...NOUR].filter(k=>(DO.ce[k]||0)>=co).sort((a,b)=>DO.ce[b]-DO.ce[a])[0];/* le pain de Marius : le blé du cellier nourrit aussi */if(!k&&pa&&(DO.ce.ble||0)>=co*5/3)k='ble';if(k){DO.ce[k]-=k=='ble'&&k!=g?co*5/3:co;v.f=1;const c=k==g?4:2;q+=c;if(dom&&!MI.on){const h=HAB.find(h=>h.v==v);if(h&&!h.in){for(let i=0;i<c;i++)piece(h.x,h.z);GR.push({k,x:h.x,y:2.2,z:h.z,vx:0,vy:4,vz:0,t:1,r:0});q-=c}}}else{v.f=0;faim++}}DO.bo=min(bocalM(),DO.bo+q);if(dom&&DO.vi.length&&!MI.on)flot(faim?'Certains ont encore faim':'Bon appétit !',J.x,3.2,J.z)}
 /* chapitres : la carotte. liv = à livrer, hab = habitants, ch = charme, obj = à construire, min = étage de mine */
 /* ========== CHAPITRES : ce que tu fais toi-même, pour une vraie récompense ========== */
 // rec : à récolter soi-même (en sacs pleins). liv : à porter soi-même au stand du village (en part de sac). st : compteur du jeu
