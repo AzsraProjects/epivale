@@ -62,6 +62,10 @@ Vies : `vies:2`, puis `if(!evVie())return;` à chaque mort. La suivante arrête 
 
 Fait : cinq mondes, domaine, village, chapitres, mine, archipel, pêche, foire, Noël, onze mini-jeux, poule d'or et colis, deux vies dans le jeu de plateforme et dans la luge. Pommes (`JEUX[6]`) adoucies en v19. Nouvelle lumière pour tous depuis la v21 (`STY2`, `?style=1` pour l'ancienne).
 
+v23 : la brume serrée de la maison restait au domaine (laiteux en construction) ; la brume suit la caméra partout hors mine, maison et île.
+
+v24 : musique de Noël (`24b-musique-de-noel.js`, objet `ZIK`, appelé par `airNoel`) : six morceaux complets en Web Audio, programmés sur l'horloge audio, ordre mélangé, 20 à 60 s de silence entre deux, 14 voix au plus, fondu si `airNoel` n'est plus appelée (musique coupée, mine). Validée à l'oreille par le propriétaire. `node outils/ecoute.mjs` refait la page d'écoute `ecoute-musique.html` (hors dépôt). L'assemblage accepte les noms `24b-`.
+
 v22 :
 - Ombres douces en essai : interrupteur « Ombres douces » du menu (`OMB`, clé `epivale-voxel-1-omb`, éteint par défaut, recharge le jeu). Filtrage PCF, rayon 3 pour le décor, 2 pour ce qui bouge. À rendre par défaut si le propriétaire valide et si les 60 images par seconde tiennent sur téléphone.
 - Anti-triche (règle 2).

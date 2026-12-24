@@ -6,7 +6,7 @@ function ambiant(dt){if(!AC||muet){if(bruit)bruit.gain.value=0;return}
  if(!bruit&&plu>.05){const n=AC.sampleRate*2,b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=random()*2-1;const s=AC.createBufferSource(),f=AC.createBiquadFilter();s.buffer=b;s.loop=true;f.type='lowpass';f.frequency.value=1500;bruit=AC.createGain();bruit.gain.value=0;s.connect(f).connect(bruit).connect(AC.destination);s.start()}
  if(bruit)bruit.gain.value=MI.on||NOEL?0:plu*.028;
  if((ambT-=dt)<=0){ambT=1.5+random()*4;if(MI.on){if(random()<.6)note(900+random()*500,.5,.012)}else if(nuit>.6&&plu<.3){for(let i=0;i<3;i++)bip(3900,.035,'sine',.006,i*.07)}else if(nuit<.3&&plu<.3){const f=1900+random()*900;for(let i=0;i<2+random()*3;i++)bip(f+random()*300,.07,'sine',.009,i*.11)}}
- if(mus&&NOEL&&!MI.on)airNoel(dt);else if(mus&&(musT-=dt)<=0){const lent=nuit>.5||MI.on,b=(MI.on?196:lent?220:261.6)*2**(ACC[floor(musN/8)%4]/12);if(musN%8==0){note(b/2,4.5,.035);note(b*.75,4,.016)}if(random()<(lent?.6:.78))note(b*2**(GAM[floor(random()*GAM.length)]/12)*(lent?1:1),2.4,.02,'triangle');musN++;musT=lent?.86:.56}}
+ if(mus&&NOEL&&!MI.on)airNoel(dt);/* hors de cet appel, la musique de Noël se tait seule en fondu */else if(mus&&(musT-=dt)<=0){const lent=nuit>.5||MI.on,b=(MI.on?196:lent?220:261.6)*2**(ACC[floor(musN/8)%4]/12);if(musN%8==0){note(b/2,4.5,.035);note(b*.75,4,.016)}if(random()<(lent?.6:.78))note(b*2**(GAM[floor(random()*GAM.length)]/12)*(lent?1:1),2.4,.02,'triangle');musN++;musT=lent?.86:.56}}
 /* ========== HABITANTS ========== */
 const HAB=[];
 const lits=()=>DO.it.flatMap(o=>reste(o)?[]:Array(LITS[o.t]||0).fill(o)),effet=k=>{const v=DO.vi.find(v=>VIL[v.i].k==k&&v.f!==0);return v?1+v.a*.2:0};

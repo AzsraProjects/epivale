@@ -65,9 +65,7 @@ function pereNoel(dt){if(!NOEL||MI.on||IL.on)return;PN.t-=dt;if(!PN.on&&PN.t<=0)
 function dessineFete(){if(!NOEL)return;const f=max(.22,nuit*1.15);HALM[0].opacity=f*(.62+.38*sin(t0*2.6));HALM[1].opacity=f*(.62-.38*sin(t0*2.6));if(MI.on||IL.on)return;
  if(PN.on){const y=6.2+sin(t0*2)*.35,r=PN.s>0?0:PI,b=sin(t0*2+1)*.08;put('traN',PN.x,y,PN.z,r,1,0,b);put('pnoel',PN.x+PN.s*.15,y,PN.z,r+PI/2);for(let i=0;i<2;i++)for(const s of[-1,1]){const a={e:'renne',x:PN.x+PN.s*(2.9+i*1.9),z:PN.z+s*.62,ry:PN.s*PI/2,vit:1,ph:t0*9+i+s,s:.9,gai:0,nez:0,et:'va',vol:y+.1+sin(t0*2+i)*.2};dessineBete(a)}if(random()<.5)GR.push({k:random()<.5?'flocon':'grain',x:PN.x-PN.s*2,y:y+.5,z:PN.z+(random()-.5),vx:-PN.s,vy:0,vz:0,t:1,r:0,g:1.5})}
  for(const q of PN.g)put(q.k,q.x,q.y,q.z,t0*(q.y>.1?4:.6),1+(q.y>.1?0:sin(t0*4)*.05))}
-/* airs traditionnels joués en boîte à musique : Vive le vent (1857) et Douce nuit (1818) */
-const AIRS=[[[4,1],[4,1],[4,2],[4,1],[4,1],[4,2],[4,1],[7,1],[0,1.5],[2,.5],[4,4],[5,1],[5,1],[5,1.5],[5,.5],[5,1],[4,1],[4,1],[4,.5],[4,.5],[4,1],[2,1],[2,1],[4,1],[2,2],[7,2]],[[7,1.5],[9,.5],[7,1],[4,3],[7,1.5],[9,.5],[7,1],[4,3],[14,2],[14,1],[11,3],[12,2],[12,1],[7,3]]];
-let airT=6,airQ=[];function airNoel(dt){if((airT-=dt)>0)return;if(!airQ.length){const i=random()<.6?0:1;airQ=AIRS[i].map(q=>[...q,i?.46:.3]);airT=.1;return}const[n,d,u]=airQ.shift(),f=523.25*2**(n/12);note(f,1.6,.026);note(f*2,.9,.009,'triangle');if(d>1)note(f/2,1.8,.012);airT=airQ.length?d*u:14+random()*16}
+/* la musique de Noël (airNoel) est dans 24b-musique-de-noel.js */
 /* cadeau du jour, un par date, jusqu'au 6 janvier */
 const CADN=['traineau','sucres','boule','perenoel','epice','train'],jourJ=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()},cadDispo=()=>NOEL&&F.vendu&&DO.cj!=jourJ();
 

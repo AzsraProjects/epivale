@@ -5,7 +5,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const R = join(dirname(fileURLToPath(import.meta.url)), '..'), W = join(R, 'www');
 const stop = m => { console.error('ARRÊT : ' + m); process.exit(1); };
-const noms = readdirSync(join(R, 'source')).filter(n => /^\d\d-.*\.(html|css|js)$/.test(n)).sort();
+const noms = readdirSync(join(R, 'source')).filter(n => /^\d\d[a-z]?-.*\.(html|css|js)$/.test(n)).sort();
 const lire = n => lis(join(R, 'source', n), 'utf8').replace(/\r\n/g, '\n');
 const page = noms.map(lire).join(''), js = noms.filter(n => n.endsWith('.js')).map(lire).join('');
 
