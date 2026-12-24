@@ -973,7 +973,7 @@ const pauseM=fixe(pauseL);pauseM.visible=false;
 /* ---- fêtes : pièces communes ---- */
 
 const tor0=new T.TorusGeometry(.5,.012,5,40),BOU=['#ff3b4a','#ffd23b','#3fb4ff','#4fe07a','#ff8ae0'];
-const canne=(x,z,s=1,ry=0)=>grp([[...Array(8)].map((_,i)=>p(cyl,i%2?'#fff':'#e2263a',0,.11+i*.22,0,.17,.225,.17)),[0,1,2,3,4,5].map(i=>{const a=i*.55;return p(sph,i%2?'#fff':'#e2263a',.27-cos(a)*.27,1.84+sin(a)*.27,0,.2)}),p(rbox,'#3f9a45',0,1.25,.1,.4,.13,.07),p(sph,'#ffc52e',0,1.25,.14,.12)],x,0,z,s,ry);
+const canne=(x,z,s=1,ry=0)=>{const e=max(.17,.19/s),r=max(.2,.21/s);/* petite canne : tige et crosse assez épaisses pour rester en cubes, sinon il ne restait que le nœud, comme suspendu */return grp([[...Array(8)].map((_,i)=>p(cyl,i%2?'#fff':'#e2263a',0,.11+i*.22,0,e,.225,e)),[0,1,2,3,4,5].map(i=>{const a=i*.55;return p(sph,i%2?'#fff':'#e2263a',.27-cos(a)*.27,1.84+sin(a)*.27,0,r)}),p(rbox,'#3f9a45',0,1.25,.1,.4,.13,.07),p(sph,'#ffc52e',0,1.25,.14,.12)],x,0,z,s,ry)};
 const cadeauN=(x,z,c,r,s=1,y=0)=>grp([p(rbox,c,0,.3,0,.66,.6,.6),p(box,r,0,.305,0,.13,.62,.62),p(box,r,0,.305,0,.68,.62,.13),p(sph,r,-.12,.66,0,.24,.15,.14,0,0,.5),p(sph,r,.12,.66,0,.24,.15,.14,0,0,-.5)],x,y,z,s,x*3+z);
 const sapinN=(x,z,s=1)=>grp([etag('#3a8f69',5,2.8,.66,'#fbfdff'),[...Array(20)].map((_,i)=>{const n=floor(i/5),a=i*1.257+n*.6,W=2.8*(1-n/5*.86)/2,c=cos(a),d=sin(a),q=W/max(abs(c),abs(d));return p(box,BOU[i%5],c*q*.97,.72+n*.66,d*q*.97,.24,.24,.24)}),p(box,'#ffd25a',0,4.05,0,.2,.7,.2),p(box,'#ffd25a',0,4.05,0,.66,.2,.2),p(box,'#fff0b0',0,4.05,0,.24,.24,.26)],x,0,z,s,x*.3);
 const couronneN=(x,y,z,s=1)=>grp([p(anl,'#23714d',0,0,0,1,1,1.1),[0,1,2,3,4,5,6,7].map(i=>p(sph,i%2?'#e2263a':'#ffd23b',cos(i*.785)*.5,sin(i*.785)*.5,.13,.15)),p(rbox,'#e2263a',0,-.5,.17,.36,.17,.09),p(rbox,'#e2263a',-.12,-.72,.15,.13,.34,.06,0,0,-.3),p(rbox,'#e2263a',.12,-.72,.15,.13,.34,.06,0,0,.3)],x,y,z,s);
@@ -2960,7 +2960,7 @@ for(const[i,k]of Object.entries({cnI:'listeI',enI:'energieI',jeI:'d_salle',zoI:'
 
 
 barre();
-const VERSION='26';let dtL=1/60,der=0,svT=0,qT=0,qN=0,qS=0,qAv=0,qFin=0;const DPM=min(2,devicePixelRatio||1),QD=[1,.8,.65,.5];let qual='auto';try{qual=localStorage.getItem('epivale-voxel-image')||'auto'}catch(e){}
+const VERSION='27';let dtL=1/60,der=0,svT=0,qT=0,qN=0,qS=0,qAv=0,qFin=0;const DPM=min(2,devicePixelRatio||1),QD=[1,.8,.65,.5];let qual='auto';try{qual=localStorage.getItem('epivale-voxel-image')||'auto'}catch(e){}
 function regle(q){QL=q;dpr=max(1,DPM*QD[q]);taille()}
 function qualite(v){qual=v;qAv=qFin=qT=qN=qS=0;try{localStorage.setItem('epivale-voxel-image',v)}catch(e){}regle(v=='fluide'?2:0)}
 $('qual').onclick=()=>{qualite({auto:'belle',belle:'fluide',fluide:'auto'}[qual]);regl()};
